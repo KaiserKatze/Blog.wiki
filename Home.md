@@ -1,1 +1,1 @@
-Welcome to the Blog wiki!
+# Buzai, CNM!
