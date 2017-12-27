@@ -1,3 +1,1 @@
-# 喂，zaima？
-
-# buzai，cnm！
+1. [搭建 Shadowsocks 服务器](https://github.com/donizyo/Blog/wiki/1.-%E6%90%AD%E5%BB%BA-Shadowsocks-%E6%9C%8D%E5%8A%A1%E5%99%A8)
