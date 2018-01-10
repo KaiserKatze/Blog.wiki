@@ -6,12 +6,12 @@
 
 ### 后端框架
 |名称|版本|语言|优缺点&评价|
-|PHP|7.2.1 (2018年1月4日)|C||
-|Django||Python||
-|Flask||Python||
+|[[PHP|http://php.net/]]|7.2.1 (2018年1月4日)|C||
+|Flask||Python|微型框架|
+|[[Django|https://www.djangoproject.com/]]||Python|大型框架|
+|Pyramid||Python|大型框架|
 |Tornado||Python||
-|Pyramid||Python||
-|Node.js||JavaScript||
+|Node.js||JavaScript|基于 Nginx 编译|
 
 ### 前端框架
 
