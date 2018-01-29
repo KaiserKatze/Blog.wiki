@@ -47,9 +47,20 @@ sudo ldconfig
 ```
 更多高级用法，访问[官方维基](https://github.com/shadowsocks/shadowsocks/wiki)。
 
+### 预防暴力破解密码
+预防暴力破解 Shadowsocks 服务密码：
+```bash
+tail -F /var/log/shadowsocks.log | python autoban.py >log 2>log &
+```
+安装 denyhosts 预防暴力破解 ssh 密码：
+```bash
+sudo apt-get install denyhosts
+```
+
 ### 参考文档
 1. [SOCKS Protocol Version 5 (RFC 1928)](https://tools.ietf.org/html/rfc1928)
 2. [SOCKS Method Value](http://www.iana.org/assignments/socks-methods/socks-methods.xhtml)
 3. [Username/Password Authentication for SOCKS V5 (RFC 1929)](https://tools.ietf.org/html/rfc1929)
 4. [GSS-API Authentication Method for SOCKS Version 5 (RFC 1961)](https://tools.ietf.org/html/rfc1961)
 5. [Challenge-Handshake Authentication Protocol for SOCKS V5](https://tools.ietf.org/html/draft-ietf-aft-socks-chap-01)
+6. [Securing Public Shadowsocks](https://github.com/shadowsocks/shadowsocks/wiki/Securing-Public-Shadowsocks-Server)
