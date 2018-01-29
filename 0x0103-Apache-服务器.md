@@ -64,6 +64,13 @@ ServerName 127.0.0.1
 </VirtualHost>
 ```
 
+### 保障 Apache 服务器安全
+##### 安装模组 `security` 和 `evasive`
+```bash
+sudo apt-get install libapache2-modsecurity
+sudo apt-get install libapache2-mod-evasive
+```
+
 ### 参考文档
 1. [Apache Core Features](https://httpd.apache.org/docs/2.4/mod/core.html)
 2. [Apache Module mod_rewrite](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html)
