@@ -47,6 +47,45 @@ sudo ldconfig
 ```
 更多高级用法，访问[官方维基](https://github.com/shadowsocks/shadowsocks/wiki)。
 
+### 换用 `shadowsocks-libev`
+shadowsocks libev版本的特点是内存占用小（600k左右），低 CPU 消耗。
+```bash
+# 安装基础构建依赖
+## Debian / Ubuntu
+sudo apt-get install --no-install-recommends gettext build-essential autoconf libtool libpcre3-dev asciidoc xmlto libev-dev libc-ares-dev automake libmbedtls-dev libsodium-dev
+## CentOS / Fedora / RHEL
+sudo yum install gettext gcc autoconf libtool automake make asciidoc xmlto c-ares-devel libev-devel
+## Arch
+sudo pacman -S gettext gcc autoconf libtool automake make asciidoc xmlto c-ares libev
+
+# 安装 Libsodium
+export LIBSODIUM_VER=1.0.13
+wget https://download.libsodium.org/libsodium/releases/libsodium-$LIBSODIUM_VER.tar.gz
+tar xvf libsodium-$LIBSODIUM_VER.tar.gz
+pushd libsodium-$LIBSODIUM_VER
+./configure --prefix=/usr && make
+sudo make install
+popd
+sudo ldconfig
+
+# 安装 MbedTLS
+export MBEDTLS_VER=2.6.0
+wget https://tls.mbed.org/download/mbedtls-$MBEDTLS_VER-gpl.tgz
+tar xvf mbedtls-$MBEDTLS_VER-gpl.tgz
+pushd mbedtls-$MBEDTLS_VER
+make SHARED=1 CFLAGS=-fPIC
+sudo make DESTDIR=/usr install
+popd
+sudo ldconfig
+
+# 下载
+sudo git clone https://github.com/shadowsocks/shadowsocks-libev.git && cd shadowsocks-libev && sudo git submodule update --init --recursive
+
+# 安装
+./autogen.sh && ./configure && make
+sudo make install
+```
+
 ### 预防暴力破解密码
 预防暴力破解 Shadowsocks 服务密码：
 ```bash
