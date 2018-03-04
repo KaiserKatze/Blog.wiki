@@ -52,8 +52,8 @@ export class AppComponent {
 |`main.ts`|这就是应用的主入口（main entry point）。它会用 [JIT 编译器](https://angular.io/guide/glossary#jit) 编译整个应用，引导运行（bootstrap）该应用的根模块，从而在浏览器中运行。你也可以使用 [AOT 编译器]，只需要在执行 `ng build` 和 `ng serve` 命令时附着 `--aot` 选项，不用改动任何代码。|
 |`polyfills.ts`|不同的浏览器对 Web 标准有不同程度的支持。软填充（Polyfill）能帮助你正规化（normalize）这些差异。这样你在使用 `core-js` 和 `zone.js` 时就相当安全了，不过你要记得去检查 [服务器支持指南](https://angular.io/guide/browser-support) 获取更多信息。|
 |`test.ts`|这是单元测试的主入口。它有一些特制配置不太常见，不过你也不需要去编辑它。|
-|`tsconfig.app.json`<br>`tsconfig.spec.json`|应用的 TypeScript 编译器配置；<br>单元测试的 TypeScript 编译器配置。|
-
+|`tsconfig.app.json`|应用的 TypeScript 编译器配置|
+|`tsconfig.spec.json`|单元测试的 TypeScript 编译器配置|
 
 # 参考文档
 ## Angular
