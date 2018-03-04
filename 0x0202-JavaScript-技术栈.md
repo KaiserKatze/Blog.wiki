@@ -47,9 +47,18 @@ export class AppComponent {
 |`app/app.module.ts`|定义根模块（Root Module） —— `AppModule`，它能告诉 Angular 如何组装（assemble）应用。<br>虽然一开始这里面只有 `AppComponent`，但很快你就会在这里声明（declare）引用更多组件。|
 |`assets/*`|在这个文件夹中，你可以放置图片等静态文件；在构建（build）你的应用时，这些文件会被批量（wholesale）复制。|
 |`environments/*`|这个文件夹包含了若干个对应各自目标环境（Destination Environment）的配置文件，每一个文件都输出（export）若干个简单的配置变量（Configuration Variable）用于你的应用中。这些文件在你构建应用时会被实时（on-the-fly）替换。由此，你可以在开发（Development）和生产（Production）中，使用不同的 API 终点（endpoint）或者不同的分析令牌（analytics token）。你也许还会使用 mock 服务（提供假数据供前端开发者使用，能有效防止后端开发阻塞前端开发）。|
+|`favicon.ico`|图标|
+|`index.html`|HTML 首页，一般来说你不需要编辑它。当你构建应用时，CLI 会自动将所有 .js 文件和 .css 文件添加进去；也就是说，你不需要手动添加任何 `<script>` 或者 `<link>` 标签。|
+|`main.ts`|这就是应用的主入口（main entry point）。它会用 [JIT 编译器](https://angular.io/guide/glossary#jit) 编译整个应用，引导运行（bootstrap）该应用的根模块，从而在浏览器中运行。你也可以使用 [AOT 编译器]，只需要在执行 `ng build` 和 `ng serve` 命令时附着 `--aot` 选项，不用改动任何代码。|
+|`polyfills.ts`|不同的浏览器对 Web 标准有不同程度的支持。软填充（Polyfill）能帮助你正规化（normalize）这些差异。这样你在使用 `core-js` 和 `zone.js` 时就相当安全了，不过你要记得去检查 [服务器支持指南](https://angular.io/guide/browser-support) 获取更多信息。|
+|`test.ts`|这是单元测试的主入口。它有一些特制配置不太常见，不过你也不需要去编辑它。|
+|`tsconfig.app.json`<br>`tsconfig.spec.json`|应用的 TypeScript 编译器配置；<br>单元测试的 TypeScript 编译器配置。|
 
 
 # 参考文档
+## Angular
+1. [Angular - QuickStart](https://angular.io/guide/quickstart)
+2. [Angular - Tutorial: Tour of Heroes](https://angular.io/tutorial)
 ## mock 服务
 1. [EasyMock](http://easymock.org/)
 2. [MockServer](http://www.mock-server.com/)
