@@ -24,7 +24,7 @@ ng serve --host 0.0.0.0 --port 8080
 
 打开浏览器后，你能看见 Angular 的默认欢迎界面。
 
-## 应用根（app-root）
+## 编辑 Angular 组件
 `ng` 命令行界面（以下简称 CLI）已经自动为你创建了第一个 Angular 组件（component）。
 这是一个根组件（root component），叫做 `app-root`。
 你可以在 `./src/app/app.component.ts` 文件中找到它，并对之进行修改：
@@ -37,3 +37,6 @@ export class AppComponent {
 
 你还可以改动默认欢迎界面的样式表 `./src/app/app.component.css`。
 一切都与普通 CSS 文件无异。
+
+## 回顾项目文件
+![Angular Project Files](https://imgur.com/o3BJ1hz)
