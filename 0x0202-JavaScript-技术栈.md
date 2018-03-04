@@ -47,3 +47,9 @@ export class AppComponent {
 |`app/app.module.ts`|定义根模块（Root Module） —— `AppModule`，它能告诉 Angular 如何组装（assemble）应用。<br>虽然一开始这里面只有 `AppComponent`，但很快你就会在这里声明（declare）引用更多组件。|
 |`assets/*`|在这个文件夹中，你可以放置图片等静态文件；在构建（build）你的应用时，这些文件会被批量（wholesale）复制。|
 |`environments/*`|这个文件夹包含了若干个对应各自目标环境（Destination Environment）的配置文件，每一个文件都输出（export）若干个简单的配置变量（Configuration Variable）用于你的应用中。这些文件在你构建应用时会被实时（on-the-fly）替换。由此，你可以在开发（Development）和生产（Production）中，使用不同的 API 终点（endpoint）或者不同的分析令牌（analytics token）。你也许还会使用 mock 服务（提供假数据供前端开发者使用，能有效防止后端开发阻塞前端开发）。|
+
+
+# 参考文档
+## mock 服务
+1. [EasyMock](http://easymock.org/)
+2. [MockServer](http://www.mock-server.com/)
