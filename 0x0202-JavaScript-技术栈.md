@@ -39,6 +39,8 @@ export class AppComponent {
 一切都与普通 CSS 文件无异。
 
 ## 回顾项目文件
+
+### `src` 目录
 ![Angular Project Files](https://i.imgur.com/o3BJ1hz.png)
 
 |文件|意图|
@@ -54,6 +56,23 @@ export class AppComponent {
 |`test.ts`|这是单元测试的主入口。它有一些特制配置不太常见，不过你也不需要去编辑它。|
 |`tsconfig.app.json`|应用的 TypeScript 编译器配置|
 |`tsconfig.spec.json`|单元测试的 TypeScript 编译器配置|
+
+### 根目录
+![Angular Project Files: root folder](https://i.imgur.com/QOaesoz.png)
+
+|文件|意图|
+|--|--|
+|`e2e/`|在这个文件夹内包含了端对端（end-to-end）测试；端对端测试和主应用区别如此之大，以至于不应该放在 `src/` 文件夹内，它也有属于自己的 `tsconfig.e2e.json`|
+|`node_modules/`|Node.js 会创建这个文件夹，并把所有第三方模块都列举在这个文件夹中的 `package.json`|
+|`.angular-cli.json`|Angular CLI 的配置文件，在这个文件中，你可以设置默认值，配置构建时需要导入项目的文件。|
+|`.editorconfig`|编辑器配置文件。目前（2018年3月），Github、Visual Studio 等支持，Atom、eclipse、NetBeans、Nodepad++、Sublime Text、Vim、VS Code 不支持。详细支持情况参见 [EditorConfig](http://editorconfig.org/)|
+|`.gitignore`|Git 配置文件|
+|`karma.conf.js`|单元测试配置文件，用于 [Karma 测试运行器](https://karma-runner.github.io/)，在你运行 `ng test` 时会被调用|
+|`package.json`|npm 配置文件，列出项目使用的所有第三方程序包。你也可以在此添加 [自制脚本](https://docs.npmjs.com/misc/scripts)|
+|`protractor.conf.js`|端对端测试配置文件，用于 [Protractor](http://www.protractortest.org/)，在你运行 `ng e2e` 时会被调用|
+|`README.md`|项目文档|
+|`tsconfig.json`|TypeScript 编译器配置文件，供你的 IDE 使用|
+|`tslint.json`|Lint 配置文件，用于 [TSLink](https://palantir.github.io/tslint/) 和 [Codelyzer](http://codelyzer.com/)，在你运行 `ng lint` 时会被调用。Lint 能帮助你维护代码风格一致性|
 
 # 参考文档
 ## Angular
