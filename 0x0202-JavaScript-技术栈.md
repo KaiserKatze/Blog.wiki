@@ -1,6 +1,23 @@
-### Angular
+# Angular
+
+## 安装
 要想安装 Angular，首先你需要安装 [Node.js](https://github.com/donizyo/Blog/wiki/2.3-%E6%90%AD%E5%BB%BA-Node.js-%E7%8E%AF%E5%A2%83#%E4%B8%8B%E8%BD%BD%E5%8F%8A%E5%AE%89%E8%A3%85)；
 搭建好 Node.js 环境后，就能使用 `npm` 下载 Angular：
 ```bash
 npm install -g @angular/cli
 ```
+
+## 创建 app
+```bash
+ng new <app-name>
+```
+
+## 运行 app
+```bash
+cd <app-name>
+# 附着 `--open` 参数，会打开默认浏览器并进入 app 默认侦听地址
+ng serve --open
+# 如果想要改变侦听地址，可以使用以下指令、
+ng serve --host 0.0.0.0 --port 8080
+```
+默认侦听 IP 和端口是 127.0.0.1:4200
