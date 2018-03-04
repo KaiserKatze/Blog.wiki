@@ -21,3 +21,6 @@ ng serve --open
 ng serve --host 0.0.0.0 --port 8080
 ```
 默认侦听 IP 和端口是 127.0.0.1:4200
+
+## 应用根（app-root）
+`ng` 命令行界面（以下简称 CLI）已经自动为你创建了
