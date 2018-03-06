@@ -49,6 +49,10 @@ sudo ldconfig
 
 ### 换用 `shadowsocks-libev`
 shadowsocks libev版本的特点是内存占用小（600k左右），低 CPU 消耗。
+#### 使用程序包
+```bash
+```
+#### 从源代码编译
 ```bash
 # 安装基础构建依赖
 ## Debian / Ubuntu
