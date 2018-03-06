@@ -97,6 +97,7 @@ ss-server -c /etc/shadowsocks-libev/config.json -u
 
 #### 后台运行
 ```bash
+# 开启
 sudo service shadowsocks-libev start
 ```
 
