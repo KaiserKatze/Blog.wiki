@@ -90,6 +90,11 @@ sudo git clone https://github.com/shadowsocks/shadowsocks-libev.git && cd shadow
 sudo make install
 ```
 
+#### 运行
+```bash
+/usr/bin/ss-server -c /etc/shadowsocks-libev/config.json -u
+```
+
 ### 预防暴力破解密码
 预防暴力破解 Shadowsocks 服务密码：
 ```bash
