@@ -7,6 +7,11 @@
 npm install -g @angular/cli
 ```
 
+如果你希望实现异步获取服务端数据，你就需要安装 rxjs：
+```bash
+npm install rxjs
+```
+
 ## 创建 app
 ```bash
 ng new <app-name>
