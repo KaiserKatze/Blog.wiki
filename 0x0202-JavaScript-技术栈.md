@@ -110,7 +110,7 @@ Angular 会在创建组件后短时间内调用 `ngOnInit`；
 你可以在这个函数中实现初始化逻辑。
 
 ### `export`/`import`
-只有被 `export` 修饰的组件类（component class），才可以在其他文件中 `import`。
+只有用 `export` 修饰过组件类（component class），你才可以在其他文件中（比如 `AppModule`）用 `import` 导入它。
 
 # 参考文档
 ## Angular
