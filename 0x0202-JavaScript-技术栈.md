@@ -99,8 +99,18 @@ Angular CLI 会在 `src/app/` 中创建一个新文件夹，再在其中生成�
 `@Component` 是一个装饰函数，它指定了组件的元信息（metadata）；
 执行 `ng generate component` 时，由 Angular CLI 生成的元信息有三条属性：
 1. `selector` 组件的 CSS 元素选择器
+<br>一般而言，开发者会在一个父组件（parent component）的 HTML 模板中调用标签 `<selector></selector>`；
+从而选择器能以类型匹配方式，匹配到该组件的 HTML 模板中的所有元素；
 2. `templateUrl` 组件模板文件的位置
 3. `styleUrls` 组件私有 CSS 样式表的位置
+
+### `ngOnInit`
+这是一个 [生存周期钩子（lifecycle hook）](https://angular.io/guide/lifecycle-hooks#oninit)；
+Angular 会在创建组件后短时间内调用 `ngOnInit`；
+你可以在这个函数中实现初始化逻辑。
+
+### `export`/`import`
+只有被 `export` 修饰的组件类（component class），才可以在其他文件中 `import`。
 
 # 参考文档
 ## Angular
