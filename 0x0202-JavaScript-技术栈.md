@@ -81,6 +81,27 @@ export class AppComponent {
 |`tsconfig.json`|TypeScript 编译器配置文件，供你的 IDE 使用|
 |`tslint.json`|Lint 配置文件，用于 [TSLink](https://palantir.github.io/tslint/) 和 [Codelyzer](http://codelyzer.com/)，在你运行 `ng lint` 时会被调用。Lint 能帮助你维护代码风格一致性|
 
+## 创建组件（component）
+```bash
+ng generate component <component-name>
+```
+Angular CLI 会在 `src/app/` 中创建一个新文件夹，再在其中生成四个文件：
+- `<component-name>.component.css`
+<br>用来放置专供 `<component-name>.component.html` 模板使用的样式表文件；
+- `<component-name>.component.html`
+<br>HTML 模板文件；
+- `<component-name>.component.spec.ts`
+<br>一般而言，你用不着改动这个文件；
+- `<component-name>.component.ts`
+<br>组件的核心，提供视图和业务逻辑。
+
+### `@Component`
+`@Component` 是一个装饰函数，它指定了组件的元信息（metadata）；
+执行 `ng generate component` 时，由 Angular CLI 生成的元信息有三条属性：
+1. `selector` 组件的 CSS 元素选择器
+2. `templateUrl` 组件模板文件的位置
+3. `styleUrls` 组件私有 CSS 样式表的位置
+
 # 参考文档
 ## Angular
 1. [Angular - QuickStart](https://angular.io/guide/quickstart)
