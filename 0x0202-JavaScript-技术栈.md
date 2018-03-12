@@ -87,15 +87,20 @@ ng generate component <component-name>
 ```
 Angular CLI 会在 `src/app/` 中创建一个新文件夹，再在其中生成四个文件：
 - `<component-name>.component.css`
-<br>用来放置专供 `<component-name>.component.html` 模板使用的样式表文件；
 - `<component-name>.component.html`
-<br>HTML 模板文件；
 - `<component-name>.component.spec.ts`
-<br>一般而言，你用不着改动这个文件；
 - `<component-name>.component.ts`
-<br>组件的核心，提供视图和业务逻辑。
 
-### `@Component`
+### `*.component.css`
+用来放置专供 `<component-name>.component.html` 模板使用的样式表文件；
+
+### `*.component.html`
+这是 HTML 模板文件。毕竟 Angular 作为一款以 MVVM 模型为核心的前端框架。
+
+### `*.component.ts`
+组件的核心，提供**视图**和**业务逻辑**
+
+##### `@Component`
 `@Component` 是一个装饰函数，它指定了组件的元信息（metadata）；
 执行 `ng generate component` 时，由 Angular CLI 生成的元信息有三条属性：
 1. `selector` 组件的 CSS 元素选择器
@@ -104,12 +109,12 @@ Angular CLI 会在 `src/app/` 中创建一个新文件夹，再在其中生成�
 2. `templateUrl` 组件模板文件的位置
 3. `styleUrls` 组件私有 CSS 样式表的位置
 
-### `ngOnInit`
+##### `ngOnInit`
 这是一个 [生存周期钩子（lifecycle hook）](https://angular.io/guide/lifecycle-hooks#oninit)；
 Angular 会在创建组件后短时间内调用 `ngOnInit`；
 你可以在这个函数中实现初始化逻辑。
 
-### `export`/`import`
+##### `export`/`import`
 只有用 `export` 修饰过组件类（component class），你才可以在其他文件中（比如 `AppModule`）用 `import` 导入它。
 
 # 参考文档
