@@ -278,11 +278,58 @@ export class WhatService {
 }
 ```
 Angular CLI 还会更新 `src/app/app.module.ts`
->通过添加 `--module=app` 可以告诉 Angular CLI 自动向 `app.module.ts` 添加 `providers` 记录；
+>通过在指令中添加 `--module=app`，
+>你可以告诉 Angular CLI 自动向 `app.module.ts` 添加 `providers` 记录；
 >或者你可以能手动添加 `providers` 记录；
->除非你暂时不希望提供该服务
+>除非你暂时不希望提供该服务。
 
+你除了可以在组件导入服务，还可以在服务中注入服务！
 
+## 异步消息处理 —— `rxjs`
+[RxJS](http://reactivex.io/rxjs/) 是一款第三方库；利用 `Observable`，让异步或者回调代码的编写变得更容易。
+
+## 创建路由
+路由（Route）是 Angular 和前辈 AngularJS 中都十分重要的概念；
+理解路由对于编写 SPA（单页应用，Single Page Application）具有重要意义。
+有了路由，你就能将 URL 和视图联系起来。
+
+要想创建一个路由文件，你可以执行以下指令：
+```bash
+ng generate module app-routing --module=app
+```
+>指令后附着 `--module=app` 会让 Angular CLI 在 `app.module.ts` 中的 `imports` 数组中添加路由模块。
+
+按理说，生成的路由文件应该如下：
+```ts
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@NgModule({
+  imports: [
+    CommonModule
+  ],
+  declarations: []
+})
+export class AppRoutingModule { }
+```
+
+你需要对它稍加改动：
+```ts
+import { NgModule }             from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { $AngularComponent }      from './<...>';
+
+const routes: Routes = [
+  { path: '$path', component: $component }
+];
+
+@NgModule({
+  imports: [ RouterModule.forRoot(routes) ],
+  exports: [ RouterModule ]
+})
+export class AppRoutingModule {}
+```
 
 # 参考文档
 ## Angular
