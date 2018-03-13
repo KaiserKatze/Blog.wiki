@@ -125,32 +125,66 @@ Angular 会在创建组件后短时间内调用 `ngOnInit`；
 ```html
 <div>{{ $AngularExpression | $AngularPipe }}</div>
 ```
->请注意 `|` 是 **管道操作符**！
+>请注意 `|` 是 **管道操作符（pipe operator）**！
 
 这样就能把 Angular 表达式（在通过 Angular 管道格式化后）渲染成元素 `<div>` 的子节点。
 
-### 内置管道
-<ul>
-<li>`DatePipe`</li>
+### 管道
+Angular 内置了以下几个管道：
+- [`DatePipe`](https://angular.io/api/common/DatePipe)
+
 <table>
-<tr>
-  <th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td>
-</tr>
-<tr>
-  <th>模块</th><td>import { DatePipe } from '@angular/common';</td>
-</tr>
-<tr>
-  <th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/date_pipe.ts#L15-L174">common/src/pipes/date_pipe.ts</a></td>
-</tr>
-<tr>
-  <th>NgModule</th><td>CommonModule</td>
-</tr>
+<tr><th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td></tr>
+<tr><th>模块</th><td>import { DatePipe } from '@angular/common';</td></tr>
+<tr><th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/date_pipe.ts#L15-L174">common/src/pipes/date_pipe.ts</a></td></tr>
+<tr><th>NgModule</th><td>CommonModule</td></tr>
 </table>
-<li>`UpperCasePipe`</li>
-<li>`LowerCasePipe`</li>
-<li>`CurrencyPipe`</li>
-<li>`PercentPipe`</li>
-</ul>
+
+`date_expression | date[:format[:timezone[:locale]]]`
+
+- [`UpperCasePipe`](https://angular.io/api/common/UpperCasePipe)
+
+<table>
+<tr><th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td></tr>
+<tr><th>模块</th><td>import { UpperCasePipe } from '@angular/common';</td></tr>
+<tr><th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/case_conversion_pipes.ts#L57-L72">common/src/pipes/case_conversion_pipes.ts</a></td></tr>
+<tr><th>NgModule</th><td>CommonModule</td></tr>
+</table>
+
+
+- [`LowerCasePipe`](https://angular.io/api/common/LowerCasePipe)
+
+<table>
+<tr><th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td></tr>
+<tr><th>模块</th><td>import { LowerCasePipe } from '@angular/common';</td></tr>
+<tr><th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/case_conversion_pipes.ts#L11-L28">common/src/pipes/case_conversion_pipes.ts</a></td></tr>
+<tr><th>NgModule</th><td>CommonModule</td></tr>
+</table>
+
+
+- [`CurrencyPipe`](https://angular.io/api/common/CurrencyPipe)
+
+<table>
+<tr><th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td></tr>
+<tr><th>模块</th><td>import { CurrencyPipe } from '@angular/common';</td></tr>
+<tr><th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/number_pipe.ts#L96-L157">common/src/pipes/number_pipe.ts</a></td></tr>
+<tr><th>NgModule</th><td>CommonModule</td></tr>
+</table>
+
+`number_expression | currency[:currencyCode[:display[:digitInfo[:locale]]]]`
+
+- [`PercentPipe`](https://angular.io/api/common/PercentPipe)
+
+<table>
+<tr><th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td></tr>
+<tr><th>模块</th><td>import { PercentPipe } from '@angular/common';</td></tr>
+<tr><th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/number_pipe.ts#L58-L95">common/src/pipes/number_pipe.ts</a></td></tr>
+<tr><th>NgModule</th><td>CommonModule</td></tr>
+</table>
+
+`number_expression | percent[:digitInfo[:locale]]`
+
+你还可以查看管道的 [官方文档](https://angular.io/guide/pipes)
 
 # 参考文档
 ## Angular
