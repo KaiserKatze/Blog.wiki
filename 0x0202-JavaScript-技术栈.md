@@ -93,6 +93,8 @@ Angular CLI 会在 `src/app/` 中创建一个新文件夹，再在其中生成�
 - `<component-name>.component.spec.ts`
 - `<component-name>.component.ts`
 
+Angular CLI 还会更新文件 `src/app/app.module.ts`，将组件导入到其中，并把组件名添加到 `declarations` 末尾。
+
 ### `*.component.css`
 用来放置专供 `<component-name>.component.html` 模板使用的样式表文件；
 
@@ -199,6 +201,11 @@ Angular 内置了以下几个管道：
 <input [ngModel]="$variableName">
 ```
 
+不过，还要注意与侦听 DOM 事件相**区别**：
+```html
+<input (click)="onClick()">
+```
+
 **注意**：
 `ngModel` 默认是不被导入自动生成的 Angular 项目的。
 要想让上述两种绑定方式生效，就应该在文件 `./src/app/app.module.ts` 中导入 `ngModel` 指令（directive）：
@@ -222,6 +229,31 @@ import { FormsModule } from '@angular/forms';
 })
 ```
 
+## `*ngFor` 与 `*ngIf`
+```html
+# 遍历列表变量
+<li *ngFor="let entry of entries"> ... </li>
+
+# 条件控制
+<div *ngIf="$AngularBooleanExpression"> ... </div>
+```
+
+## `@Input`
+如果你想在一个模板中嵌套另一个模板，你可以直接在前者中添加后者的标签 `<inner-selector>`。
+
+如果你还希望外层模板向内层模板传递参数，那么你需要在外层模板中添加赋值语句：
+```html
+<app-$appName [$innerVariable]="$outterVariable"></app-$appName>
+```
+
+接下来在内层组件的 TypeScript 文件中导入 `@Input`：
+```ts
+import { Component, OnInit, Input } from '@angular/core';
+```
+用 `@Input` 来修饰声明的变量：
+```ts
+@Input $variableName: $variableType;
+```
 
 # 参考文档
 ## Angular
