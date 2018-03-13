@@ -255,6 +255,35 @@ import { Component, OnInit, Input } from '@angular/core';
 @Input $variableName: $variableType;
 ```
 
+## 组件间的通信机制 —— 服务（Service）
+在 Angular 框架下，每一个组件都几乎是完全独立的；
+通常情况下，同一个应用中的各个组件并不知道相互的存在；
+为了实现组件间通信，Angular 提出了服务的概念：
+```
+在两个组件的定义都**导入**同一个服务，服务会把自己注入到这两个作用域中；组件通过调用服务提供的方法（函数），改变其状态（变量），最终实现组件间通信。
+```
+要想创建一个服务，你可以执行以下指令：
+```bash
+ng generate service What --module=app
+```
+Angular CLI 会在 `src/app/` 生成一个 `What.service.ts` 文件：
+```ts
+import { Injectable } from '@angular/core';
+
+@Injectable()
+export class WhatService {
+
+  constructor() { }
+
+}
+```
+Angular CLI 还会更新 `src/app/app.module.ts`
+>通过添加 `--module=app` 可以告诉 Angular CLI 自动向 `app.module.ts` 添加 `providers` 记录；
+>或者你可以能手动添加 `providers` 记录；
+>除非你暂时不希望提供该服务
+
+
+
 # 参考文档
 ## Angular
 1. [Angular - QuickStart](https://angular.io/guide/quickstart)
