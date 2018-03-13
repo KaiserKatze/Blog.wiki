@@ -186,6 +186,11 @@ Angular 内置了以下几个管道：
 
 你还可以查看管道的 [官方文档](https://angular.io/guide/pipes)
 
+## 单向绑定 & 双向绑定
+对于 HTML 元素 `<input>`，我们可以将它的值（value）和 TypeScript 脚本中的变量绑定起来，这也是视图（View）和模型（Model）间的绑定。
+双向绑定是指，当与 `<input>` 绑定的变量变化时，`<input>` 的值也会变化；当 `<input>` 的值变化的同时，与之绑定的变量也会变化。
+单项绑定是指，当与 `<input>` 绑定的变量变化时，`<input>` 的值也会变化；当 `<input>` 的值变化的同时，与之绑定的变量**不**会变化。
+
 # 参考文档
 ## Angular
 1. [Angular - QuickStart](https://angular.io/guide/quickstart)
