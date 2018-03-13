@@ -188,8 +188,40 @@ Angular 内置了以下几个管道：
 
 ## 单向绑定 & 双向绑定
 对于 HTML 元素 `<input>`，我们可以将它的值（value）和 TypeScript 脚本中的变量绑定起来，这也是视图（View）和模型（Model）间的绑定。
+
 双向绑定是指，当与 `<input>` 绑定的变量变化时，`<input>` 的值也会变化；当 `<input>` 的值变化的同时，与之绑定的变量也会变化。
+```html
+<input [(ngModel)]="$variableName">
+```
+
 单项绑定是指，当与 `<input>` 绑定的变量变化时，`<input>` 的值也会变化；当 `<input>` 的值变化的同时，与之绑定的变量**不**会变化。
+```html
+<input [ngModel]="$variableName">
+```
+
+**注意**：
+`ngModel` 默认是不被导入自动生成的 Angular 项目的。
+要想让上述两种绑定方式生效，就应该在文件 `./src/app/app.module.ts` 中导入 `ngModel` 指令（directive）：
+```ts
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule
+  ],
+  providers: [
+  ],
+  bootstrap: [AppComponent]
+})
+```
+
 
 # 参考文档
 ## Angular
