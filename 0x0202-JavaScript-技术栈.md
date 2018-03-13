@@ -260,7 +260,10 @@ import { Component, OnInit, Input } from '@angular/core';
 通常情况下，同一个应用中的各个组件并不知道相互的存在；
 为了实现组件间通信，Angular 提出了服务的概念：
 ```
-在两个组件的定义都**导入**同一个服务，服务会把自己注入到这两个作用域中；组件通过调用服务提供的方法（函数），改变其状态（变量），最终实现组件间通信。
+在两个组件的定义文件中都**导入**同一个服务，
+并在两个组件的定义类的**构建函数** `constructor` 的参数表中添加服务作为**私有参数**，
+服务会把自己注入到这两个作用域中；
+组件通过调用服务提供的方法（函数），改变其状态（变量），最终实现组件间通信。
 ```
 要想创建一个服务，你可以执行以下指令：
 ```bash
@@ -321,6 +324,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { $AngularComponent }      from './<...>';
 
 const routes: Routes = [
+  { path: '', component: $index },            // 主页
   { path: '$path', component: $component }
 ];
 
@@ -330,6 +334,30 @@ const routes: Routes = [
 })
 export class AppRoutingModule {}
 ```
+
+### 路由链接
+以下面这个 HTML 片段为例
+```html
+<nav>
+  <a routerLink="/page-A">页面 A</a>
+  <a routerLink="/page-B">页面 B</a>
+</nav>
+```
+可以看出 `routerLink` 是模板中实现路由的关键！
+
+### 路由参数化
+路由的匹配文本 `path` 还可以解析带有参数的 URL：
+```ts
+{ path: 'pets/page/:id', component: PetListComponent },
+```
+接下来在组件定义文件中导入以下两个类：
+```ts
+import { ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
+```
+其中，
+`ActivatedRoute` 包含了有关当前页面的路由实例的信息，即路由中的参数（如 `:id`）；
+`Location` 则负责和浏览器打交道，可以用来后退到上一页。
 
 # 参考文档
 ## Angular
