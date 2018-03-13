@@ -129,6 +129,29 @@ Angular 会在创建组件后短时间内调用 `ngOnInit`；
 
 这样就能把 Angular 表达式（在通过 Angular 管道格式化后）渲染成元素 `<div>` 的子节点。
 
+### 内置管道
+<ul>
+<li>`DatePipe`</li>
+<table>
+<tr>
+  <th>npm 包</th><td><a href="https://www.npmjs.com/package/@angular/common">@angular/common</a></td>
+</tr>
+<tr>
+  <th>模块</th><td>import { DatePipe } from '@angular/common';</td>
+</tr>
+<tr>
+  <th>源文件</th><td><a href="https://github.com/angular/angular/tree/5.2.8/packages/common/src/pipes/date_pipe.ts#L15-L174">common/src/pipes/date_pipe.ts</a></td>
+</tr>
+<tr>
+  <th>NgModule</th><td>CommonModule</td>
+</tr>
+</table>
+<li>`UpperCasePipe`</li>
+<li>`LowerCasePipe`</li>
+<li>`CurrencyPipe`</li>
+<li>`PercentPipe`</li>
+</ul>
+
 # 参考文档
 ## Angular
 1. [Angular - QuickStart](https://angular.io/guide/quickstart)
