@@ -2,6 +2,8 @@
 
 Angular 以 TypeScript 为基础，建立起一个完备的前端框架。它与 AngularJS 截然不同！
 
+Angular 不但能用于开发更加优美的 JavaScript 应用；也能用于大大减轻前端工程师开发和维护 CSS 样式表的负担，起到和 SCSS 相似的作用！
+
 ## 安装
 要想安装 Angular，首先你需要安装 [Node.js](https://github.com/donizyo/Blog/wiki/2.3-%E6%90%AD%E5%BB%BA-Node.js-%E7%8E%AF%E5%A2%83#%E4%B8%8B%E8%BD%BD%E5%8F%8A%E5%AE%89%E8%A3%85)；
 搭建好 Node.js 环境后，就能使用 `npm` 下载 Angular：
@@ -116,6 +118,16 @@ Angular 会在创建组件后短时间内调用 `ngOnInit`；
 
 ##### `export`/`import`
 只有用 `export` 修饰过组件类（component class），你才可以在其他文件中（比如 `AppModule`）用 `import` 导入它。
+
+## 模板中的 Angular 表达式
+与 AngularJS 相似，你可以在 HTML 模板文件中使用 `{{ x }}` 插入表达式。
+比如，当你想在 `<div>` 元素中插入一个文本节点时，你可以使用以下语法：
+```html
+<div>{{ $AngularExpression | $AngularPipe }}</div>
+```
+>请注意 `|` 是 **管道操作符**！
+
+这样就能把 Angular 表达式（在通过 Angular 管道格式化后）渲染成元素 `<div>` 的子节点。
 
 # 参考文档
 ## Angular
