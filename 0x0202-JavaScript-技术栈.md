@@ -355,9 +355,15 @@ export class AppRoutingModule {}
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 ```
+并在组件类的构建函数的参数列表中注入这两个类的实例。
+
 其中，
 `ActivatedRoute` 包含了有关当前页面的路由实例的信息，即路由中的参数（如 `:id`）；
-`Location` 则负责和浏览器打交道，可以用来后退到上一页。
+`Location` 则负责和浏览器打交道，可以用来后退到上一页：
+```ts
+this.location.back();
+```
+
 
 # 参考文档
 ## Angular
