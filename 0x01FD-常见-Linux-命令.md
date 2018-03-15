@@ -140,6 +140,18 @@ cat /etc/resolv.conf
 nslookup 127.0.0.1 | grep Server | grep -o '[0-9\.]\+'
 ```
 
+### System V 服务
+```bash
+# 显示所有失败服务
+sudo systemctl --failed
+# 显示服务状态
+sudo systemctl status <service.name>
+# 开始服务（一般情况*）
+sudo service <service.name> start
+# 停止服务（一般情况*）
+sudo service <service.name> stop
+```
+
 ### 套件安装和管理
 服务器上主要的应用管理需求，大致有 Debian 套件、Python 套件、JavaScript 套件等。
 
