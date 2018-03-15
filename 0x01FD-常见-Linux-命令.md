@@ -28,9 +28,6 @@ date
 # 查看日历
 cal
 
-# 查看主机名称
-hostname
-
 # 查看当前用户 ID 及其用户组
 id
 
@@ -76,6 +73,15 @@ badblocks
 
 ### 常用命令
 ```bash
+# 查看主机名称
+hostname
+
+# 临时修改主机名称
+hostname <newhostname>
+
+# 永久修改主机名称
+sudo vi /etc/hostname
+
 # 创建目录
 mkdir <dir>
 
