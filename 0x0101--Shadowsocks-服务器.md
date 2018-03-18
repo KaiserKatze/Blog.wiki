@@ -68,7 +68,8 @@ ss-server -c /etc/shadowsocks-libev/config.json -u
 sudo service shadowsocks-libev start
 ```
 
-#### iptables
+#### 透明代理
+即在路由器运行 shadowsocks-libev，对经过路由的所有流量进行鉴别
 ```bash
 # Create new chain
 iptables -t nat -N SHADOWSOCKS
