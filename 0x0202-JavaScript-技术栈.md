@@ -18,8 +18,9 @@ npm install rxjs
 
 ## 创建 app
 ```bash
-ng new <app-name>
+ng new <app-name> --style=scss
 ```
+其中 `--style=scss` 会将项目默认的 CSS 预处理器设定为 scss。
 
 ## 运行 app
 ```bash
