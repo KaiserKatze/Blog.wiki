@@ -366,6 +366,25 @@ this.location.back();
 ```
 
 
+
+## 国际化（Internationalization）
+```bash
+ng serve --aot --locale <locale.name>
+```
+其中 `<locale.name>` 可取的值如下表所示：
+|Locale name 	|Old locale id 	|New locale id|
+|---|---|---|
+|Indonesian 	|in 	|id|
+|Hebrew 	|iw 	|he|
+|Romanian Moldova 	|mo 	|ro-MD|
+|Norwegian Bokmål 	|no, no-NO 	|nb|
+|Serbian Latin 	|sh 	|sr-Latn|
+|Filipino 	|tl 	|fil|
+|Portuguese Brazil 	|pt-BR 	|pt|
+|Chinese Simplified 	|zh-cn, zh-Hans-CN 	|zh-Hans|
+|Chinese Traditional 	|zh-tw, zh-Hant-TW 	|zh-Hant|
+|Chinese Traditional Hong Kong 	|zh-hk 	|zh-Hant-HK|
+
 # 参考文档
 ## Angular
 1. [Angular - QuickStart](https://angular.io/guide/quickstart)
