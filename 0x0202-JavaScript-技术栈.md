@@ -368,22 +368,53 @@ this.location.back();
 
 
 ## 国际化（Internationalization）
+Angular 对国际化进行的简化有以下几个方面：
+- 以当地格式显示日期、数字、百分比、货币；
+- 翻译组件模板中的文本；
+- 处理单词的复数形式；
+- 处理选择性文本。
+
+### 运行国际化 Angular 应用
+对于 AOT 模式下的 Angular 应用，可以使用 Angular CLI 运行：
+
 ```bash
 ng serve --aot --locale <locale.name>
 ```
+
+对于 JIT 模式下的 Angular 应用，可以在主模块 `src/app/app.module.ts` 中定义 `LOCALE_ID` 提供者（provider），如下所示：
+
+```ts
+import { LOCALE_ID, NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppComponent } from '../src/app/app.component';
+
+@NgModule({
+  imports: [ BrowserModule ],
+  declarations: [ AppComponent ],
+  providers: [ { provide: LOCALE_ID, useValue: '<locale.name>' } ],
+  bootstrap: [ AppComponent ]
+})
+export class AppModule { }
+```
+
 其中 `<locale.name>` 可取的值如下表所示：
-|Locale name 	|Old locale id 	|New locale id|
-|---|---|---|
-|Indonesian 	|in 	|id|
-|Hebrew 	|iw 	|he|
-|Romanian Moldova 	|mo 	|ro-MD|
-|Norwegian Bokmål 	|no, no-NO 	|nb|
-|Serbian Latin 	|sh 	|sr-Latn|
-|Filipino 	|tl 	|fil|
-|Portuguese Brazil 	|pt-BR 	|pt|
-|Chinese Simplified 	|zh-cn, zh-Hans-CN 	|zh-Hans|
-|Chinese Traditional 	|zh-tw, zh-Hant-TW 	|zh-Hant|
-|Chinese Traditional Hong Kong 	|zh-hk 	|zh-Hant-HK|
+
+|Locale name|Old locale id|New locale id|
+| --- | --- | --- |
+|Indonesian|in|id|
+|Hebrew|iw|he|
+|Romanian Moldova|mo|ro-MD|
+|Norwegian Bokmål|no, no-NO|nb|
+|Serbian Latin|sh|sr-Latn|
+|Filipino|tl|fil|
+|Portuguese Brazil|pt-BR|pt|
+|Chinese Simplified|zh-cn, zh-Hans-CN|zh-Hans|
+|Chinese Traditional|zh-tw, zh-Hant-TW|zh-Hant|
+|Chinese Traditional Hong Kong|zh-hk|zh-Hant-HK|
+> `<locale.name>` 取值完整列表参见： [the Angular repository](https://github.com/angular/angular/tree/master/packages/common/locales)
+
+
 
 # 参考文档
 ## Angular
