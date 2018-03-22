@@ -1,3 +1,9 @@
+# Python
+>python 是一门动态类型解释型编程语言。
+### 安装 python
+在 [Python 官方网站下载页面](https://www.python.org/downloads/) 获取最新版 [Python3](https://www.python.org/ftp/python/3.6.4/python-3.6.4.exe)（或 [Python2](https://www.python.org/ftp/python/2.7.14/python-2.7.14.msi)）安装包。
+
+# Django
 >django 是基于 python 的 Web 框架。
 >一般将 django 置于 Apache 或 Nginx 后，用于生成内容。
 >django 遵守 BSD 协议，采用 MVC 、 ORM 设计模式。
