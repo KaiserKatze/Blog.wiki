@@ -1,3 +1,9 @@
+# ECMAScript 标准/规范
+其最新标准为是该系列的第 8 版本（于 2017 年 6 月发布）。
+
+### 参考文档
+1. [Standard ECMA-262](http://www.ecma-international.org/publications/standards/Ecma-262.htm)
+
 # Angular
 
 Angular 以 TypeScript 为基础，建立起一个完备的前端框架。它与 AngularJS 截然不同！
