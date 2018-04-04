@@ -427,6 +427,7 @@ export class AppModule { }
 1. [Angular - QuickStart](https://angular.io/guide/quickstart)
 2. [Angular - Tutorial: Tour of Heroes](https://angular.io/tutorial)
 3. [Angular - css preprocessors](https://github.com/angular/angular-cli/wiki/stories-css-preprocessors)
+4. [Angular 2 教程 | 菜鸟教程](http://www.runoob.com/angularjs2/angularjs2-tutorial.html)
 ## mock 服务
 1. [EasyMock](http://easymock.org/)
 2. [MockServer](http://www.mock-server.com/)
