@@ -22,6 +22,15 @@ npm install -g @angular/cli
 npm install rxjs
 ```
 
+## 更新
+```bash
+# 更新 Angular CLI
+npm update -g @angular/cli
+# 更新依赖
+npm outdated
+npm update
+```
+
 ## 创建 app
 ```bash
 ng new <app-name> --style=scss
