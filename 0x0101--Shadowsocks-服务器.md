@@ -125,3 +125,4 @@ sudo apt-get install denyhosts
 5. [Challenge-Handshake Authentication Protocol for SOCKS V5](https://tools.ietf.org/html/draft-ietf-aft-socks-chap-01)
 6. [Securing Public Shadowsocks](https://github.com/shadowsocks/shadowsocks/wiki/Securing-Public-Shadowsocks-Server)
 7. [V2Ray 配置指南](https://toutyrater.github.io/)
+8. [Proxifier+Shadowshocks系统全局代理的正确姿势](http://blackwolfsec.cc/2016/09/19/Proxifier_Shadowshocks/)
