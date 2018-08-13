@@ -30,6 +30,9 @@ sudo certbot certonly --webroot -w /var/www/example -d example.com -d www.exampl
 使用某些方法获取 HTTPS 证书时，可能还要保证指定端口处于空闲状态，使得 Certbot 能够成功进行绑定。
 
 另外，切记准确设置好 DNS 记录。
+特别是当你刚刚更换过主机 IP 地址以后，千万不要忘记给你的域名更改 IP 记录。
+由于在实际互联网中，DNS 缓冲非常繁杂，刷新 DNS 记录耗时很久。
+因此使用 Certbot 获取 HTTPS 证书，应当在更新好 DNS 记录以后。
 
 #### 查看日志
 Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`。
