@@ -7,6 +7,9 @@ sudo apt install certbot
 ```
 #### 安装证书
 目前 Nginx 不支持自动安装（证书），所以你需要在生成证书后在 Nginx 配置文件中手动添加证书。
+
+使用 Certbot 获取 HTTPS 证书时，本地 Certbot 客户端会进行各项测试，因此会绑定 80/443 端口。为使测试成功，你需要开启防护墙，允许数据包经由 80/443 端口出入；还要保证 80/443 端口处于空闲状态，使得 Certbot 能够成功绑定端口。
+
 接下来有三种方式可以生产证书。
 第一种方法要求首先使用 `sudo nginx -s stop` 关闭正在运行的 Nginx 服务以释放 certbot 需要的 443 端口，
 但你可以与 certbot 以交互方式确定 HTTPS 证书的相关设置：
@@ -22,6 +25,9 @@ sudo certbot certonly --standalone -d example.com -d www.example.com
 sudo certbot certonly --webroot -w /var/www/example -d example.com -d www.example.com -w /var/www/thing -d thing.is -d m.thing.is
 ```
 这里我们采用第二种方法，先关闭 Nginx 服务再运行 certbot 即可。
+
+#### 查看日志
+Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`。
 
 #### 自动更新
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
@@ -134,3 +140,4 @@ cat ca.crt >> example.com.crt
 2. [Certbot - All Instructions](https://certbot.eff.org/all-instructions/)
 3. [Let's encrypt with Nginx and systemd timers for renewal](https://myshell.co.uk/blog/2017/02/lets-encrypt-with-nginx-and-systemd-timers-for-renewal/)
 4. [Let’s Encrypt - Archlinux](https://wiki.archlinux.org/index.php/Let%E2%80%99s_Encrypt)
+5. [Certbot - Terms of Service](https://letsencrypt.org/documents/LE-SA-v1.2-November-15-2017.pdf)
