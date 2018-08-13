@@ -6,8 +6,15 @@
 工作进程则负责真正的请求处理。工作进程数可以在配置文件中定义，也可以根据 CPU 核数目自动调节。
 ### 安装
 ```bash
-sudo apt-get install nginx-full
+sudo apt install nginx-full
 ```
+
+安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
+```bash
+sudo which nginx
+sudo nginx -v
+```
+
 ### 常用命令
 启动 nginx 服务：
 ```bash
