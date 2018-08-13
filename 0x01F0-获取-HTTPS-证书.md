@@ -3,7 +3,7 @@
 > 参考 [Nginx on Debian 9 (stretch)](https://certbot.eff.org/#debianstretch-nginx)
 #### 安装 certbot
 ```bash
-sudo apt-get install certbot
+sudo apt install certbot
 ```
 #### 安装证书
 目前 Nginx 不支持自动安装（证书），所以你需要在生成证书后在 Nginx 配置文件中手动添加证书。
