@@ -65,6 +65,9 @@ IMPORTANT NOTES:
 #### 查看日志
 Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`。
 
+#### 配置服务器
+成功获取 HTTPS 证书后，你就可以在自己的服务器上提供 HTTPS 服务了。具体配置步骤参见【[0x0102 Nginx 服务器 - 配置 HTTPS 服务](https://github.com/donizyo/Blog/wiki/0x0102-Nginx-%E6%9C%8D%E5%8A%A1%E5%99%A8/_edit#%E9%85%8D%E7%BD%AE-https-%E6%9C%8D%E5%8A%A1)】！
+
 #### 自动更新
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
 
