@@ -15,6 +15,10 @@ which nginx
 nginx -v
 ```
 
+##### 参考资料
+1. [Getting Started | NGINX](https://www.nginx.com/resources/wiki/start/)
+2. [Pitfalls and Common Mistakes | NGINX](https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)
+
 ### 常用命令
 启动 nginx 服务：
 ```bash
