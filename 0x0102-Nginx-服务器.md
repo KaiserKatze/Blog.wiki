@@ -46,11 +46,15 @@ nginx -s stop
 nginx -s quit
 ```
 
->**注意：**
->以上这个命令应当在（与启动 nginx）相同用户下执行。
->除此以外，还可以用诸如 `kill` 等 Unix 工具将信号直接送抵 nginx 进程。
->你可以在 `/usr/local/nginx/logs/` 目录或 `/var/run/` 目录下找到名为 `nginx.pid` 的写有进程 ID 的文件。
->从而你可以通过使用 `kill -s QUIT <pid>` 来终止 nginx 进程。
+**注意：**
+以上这个命令应当在（与启动 nginx）相同用户下执行。
+除此以外，还可以用诸如 `kill` 等 Unix 工具将信号直接送抵 nginx 进程。
+你可以在 `/usr/local/nginx/logs/` 目录或 `/var/run/` 目录下找到名为 `nginx.pid` 的写有进程 ID 的文件。
+从而你可以通过使用 `kill -s QUIT <pid>` 来终止 nginx 进程。
+
+```bash
+kill -KILL $( cat /run/nginx.pid )
+```
 
 检测 nginx 配置文件：
 ```bash
