@@ -12,12 +12,13 @@ apt install nginx-full
 安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
 ```bash
 which nginx
-nginx -v
+nginx -V
 ```
 
 ##### 参考资料
 1. [Getting Started | NGINX](https://www.nginx.com/resources/wiki/start/)
 2. [Pitfalls and Common Mistakes | NGINX](https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)
+3. [Nginx/DirectoryStructure - Debian Wiki](https://wiki.debian.org/Nginx/DirectoryStructure)
 
 ### 常用命令
 启动 nginx 服务：
@@ -26,6 +27,7 @@ service nginx start
 ```
 或者
 ```bash
+# `-g` 选项可以设定全局指令：
 nginx -g daemon on; master_process on;
 ```
 
@@ -49,6 +51,14 @@ nginx -s quit
 >除此以外，还可以用诸如 `kill` 等 Unix 工具将信号直接送抵 nginx 进程。
 >你可以在 `/usr/local/nginx/logs/` 目录或 `/var/run/` 目录下找到名为 `nginx.pid` 的写有进程 ID 的文件。
 >从而你可以通过使用 `kill -s QUIT <pid>` 来终止 nginx 进程。
+
+检测 nginx 配置文件：
+```bash
+nginx -t
+
+# 如果想要抑制消除非报错消息，可以再加一个参数：
+nginx -tq
+```
 
 重载 nginx 配置文件：
 ```bash
