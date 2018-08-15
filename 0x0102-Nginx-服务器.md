@@ -174,9 +174,13 @@ server {
 
 # 告知浏览器本服务器只接收 HTTPS 请求
 # 添加这条语句尽管有时候会带来一些麻烦，但它可以提高 Nginx 服务器的安全性
-# max-age=31536000          有效时间一年
-# includeSubdomains         包括子域名
-add_header Strict-Transport-Security "max-age=31536000; includeSubdomains" always;
+# 其中的参数：
+#  * max-age                有效时间，以“秒”为单位
+#                           max-age=86400        有效时间一天
+#                           max-age=604800       有效时间一周
+#                           max-age=31536000     有效时间一年
+#  * includeSubdomains      包括子域名
+add_header Strict-Transport-Security "max-age=604800; includeSubdomains" always;
 
 ssl_certificate         /etc/letsencrypt/live/example.com/fullchain.pem;
 ssl_certificate_key     /etc/letsencrypt/live/example.com/privkey.pem;
