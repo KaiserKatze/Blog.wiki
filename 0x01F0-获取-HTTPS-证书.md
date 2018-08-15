@@ -100,6 +100,9 @@ IMPORTANT NOTES:
    making regular backups of this folder is ideal.
 ```
 
+> 可以注意到，空运行后，certbot 会生成新的密匙（key）和凭证签发请求文件（csr）！
+
+
 如果没有发现任何错误，就可以添加运行 `certbot renew` 的 `cron` 或 `systemd` 任务。
 
 Let's Encrypt 官方文档建议自动更新应**每两天进行一次**。
