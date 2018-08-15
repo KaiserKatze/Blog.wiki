@@ -64,6 +64,23 @@ netstat -lnp | grep 'nginx'
 ### 配置文件
 >Debian上默认位于 `/etc/nginx/nginx.conf`；其他系统上可能位于 `/usr/local/nginx/conf` 或 `/usr/local/etc/nginx`
 
+通过使用 `apt` 安装的 Nginx 通常带有一些预先设定的文件，例如 `/etc/nginx/sites-enabled/default`, `/etc/nginx/sites-available/default` 等；其中前者是后者的[软链接](https://en.wikipedia.org/wiki/Symbolic_link)（Soft link，也称 Symbolic link；与之相对的，还有 [硬链接/Hard link](https://en.wikipedia.org/wiki/Hard_link)），两者共同实现了对 HTTP 服务器的表述。
+
+一般而言，在 Nginx 在 Debian 上的发行版更新时，这些文件可能也会随之发生更改。因此上述文件仅供开发人员在入门阶段用于测试、学习 Nginx，而不应在生产服务器上使用！为了防止更新后，你原有的配置文件被抹除，你应该避免直接在这些文件上进行修改。
+
+**也就是说**：你应该删除 `/etc/nginx/sites-enabled/default` 这个软链接。在目录 `/etc/nginx/sites-available/` 中新建一个文件用于定义表述 HTTP 服务器，接着在 `/etc/nginx/sites-enabled/` 中创建上述文件的软链接。
+
+```bash
+# 创建指定文件的软链接
+ln -s /path/to/file /path/to/symlink
+
+# 创建或更新指定文件的软链接
+ln -sf /path/to/file /path/to/symlink
+```
+
+##### 参考资料
+1. [How to symlink a file in Linux?](https://stackoverflow.com/questions/1951742/how-to-symlink-a-file-in-linux)
+
 nginx 是由**模块**（module）构成的。
 
 这些模块则由配置文件中的**指令**（directive）控制。
