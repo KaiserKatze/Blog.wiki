@@ -105,10 +105,21 @@ IMPORTANT NOTES:
 
 > 可以注意到，空运行后，certbot 会生成新的密匙（key）和[凭证签发请求文件（csr）](https://en.wikipedia.org/wiki/Certificate_signing_request)！
 
-
 如果没有发现任何错误，就可以添加运行 `certbot renew` 的 `cron` 或 `systemd` 任务。
 
 Let's Encrypt 官方文档建议自动更新应**每两天进行一次**。
+
+由于本章中采用的 certbot 安装方法是直接使用 `apt` 安装发行版。所以 certbot 已经自带了自动更新计划。你可以通过执行以下命令确认：
+```bash
+systemctl list-timers | grep 'certbot.service'
+```
+如果一切正常，上述命令会产生如下输出：
+```
+Thu 2019-04-16 08:29:42 CST  7h left  Wed 2019-04-15 20:53:45 CST  3h 55min ago certbot.timer                certbot.service
+```
+
+##### 参考资料
+1. [User Guide — Certbot 0.26.0.dev0 documentation - Automated Renewals](https://certbot.eff.org/docs/using.html#automated-renewals)
 
 以添加 systemd 任务为例，
 首先创建文件 `/etc/systemd/system/certbot.service`
