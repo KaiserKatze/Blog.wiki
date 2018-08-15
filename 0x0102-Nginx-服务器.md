@@ -25,13 +25,18 @@ service nginx start
 nginx -g daemon on; master_process on;
 ```
 
-快速关闭 nginx 服务器：
+关闭 nginx 服务：
 ```bash
+service nginx stop
+```
+或者
+```bash
+# 快速关闭 nginx 服务器
 nginx -s stop
 ```
-
-正常关闭 nginx 服务器（等到工作进程处理完现有所有请求以后）：
+或者
 ```bash
+# 正常关闭 nginx 服务器（等到工作进程处理完现有所有请求以后）
 nginx -s quit
 ```
 
