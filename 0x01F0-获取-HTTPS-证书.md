@@ -24,8 +24,32 @@ sudo certbot certonly --webroot -w /var/www/example -d example.com -d www.exampl
 ```
 这里我们采用第二种方法，先关闭 Nginx 服务再运行 certbot 即可。
 
+一旦运行 certbot，它会向证书颁发机构的服务器发出测试申请。
+收到申请后，服务器会向本机发送数据包、进行各种测试。
+一旦测试成功，certbot 会提示你获得的 HTTPS 证书在什么地方。
+
+以下是成功获取 HTTPS 证书的输出样本：
+```
+$ sudo certbot certonly --standalone -d example.com
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Obtaining a new certificate
+Performing the following challenges:
+http-01 challenge for example.ml
+Waiting for verification...
+Cleaning up challenges
+Generating key (2048 bits): /etc/letsencrypt/keys/0000_key-certbot.pem
+Creating CSR: /etc/letsencrypt/csr/0000_csr-certbot.pem
+
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at /etc/letsencrypt/live/example.com/fullchain.pem. Your cert will expire on {YYYY-MM-DD}. To obtain a new or tweaked version of this certificate in the future, simply run certbot again. To non-interactively renew *all* of your certificates, run "certbot renew"
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:    https://letsencrypt.org/donate
+   Donating to EFF:                     https://eff.org/donate-le
+```
+
 #### 常见问题
-使用 Certbot 获取 HTTPS 证书时，本地 Certbot 客户端会进行各项测试，因此会绑定特定端口。
+使用 Certbot 获取 HTTPS 证书时，本地 Certbot 客户端会进行各项测试，因此会绑定特定端口（HTTP 对应的 80 端口、HTTPS 对应的 443 端口）。
 为使 Certbot 测试成功，你需要开启防护墙，允许数据包经由指定端口出入；
 使用某些方法获取 HTTPS 证书时，可能还要保证指定端口处于空闲状态，使得 Certbot 能够成功进行绑定。
 
