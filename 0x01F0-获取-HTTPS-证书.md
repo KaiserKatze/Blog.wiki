@@ -28,7 +28,7 @@ sudo certbot certonly --webroot -w /var/www/example -d example.com -d www.exampl
 收到申请后，服务器会向本机发送数据包、进行各种测试。
 一旦测试成功，certbot 会提示你获得的 HTTPS 证书在什么地方。
 
-以下是成功获取 HTTPS 证书的输出样本：
+以下是获取 HTTPS 证书的成功输出样本：
 ```
 $ sudo certbot certonly --standalone -d example.com
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
@@ -67,6 +67,39 @@ Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`
 
 #### 自动更新
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
+
+以下是空运行（dry-run）成功输出样本：
+```
+$ sudo certbot renew --dry-run
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+-------------------------------------------------------------------------------
+Processing /etc/letsencrypt/renewal/example.com.conf
+-------------------------------------------------------------------------------
+Cert not due for renewal, but simulating renewal for dry run
+Renewing an existing certificate
+Performing the following challenges:
+http-01 challenge for example.com
+Waiting for verification...
+Cleaning up challenges
+Generating key (2048 bits): /etc/letsencrypt/keys/0001_key-certbot.pem
+Creating CSR: /etc/letsencrypt/csr/0001_csr-certbot.pem
+** DRY RUN: simulating 'certbot renew' close to cert expiry
+**          (The test certificates below have not been saved.)
+
+Congratulations, all renewals succeeded. The following certs have been renewed:
+  /etc/letsencrypt/live/example.com/fullchain.pem (success)
+** DRY RUN: simulating 'certbot renew' close to cert expiry
+**          (The test certificates above have not been saved.)
+
+IMPORTANT NOTES:
+ - Your account credentials have been saved in your Certbot
+   configuration directory at /etc/letsencrypt. You should make a
+   secure backup of this folder now. This configuration directory will
+   also contain certificates and private keys obtained by Certbot so
+   making regular backups of this folder is ideal.
+```
+
 如果没有发现任何错误，就可以添加运行 `certbot renew` 的 `cron` 或 `systemd` 任务。
 
 Let's Encrypt 官方文档建议自动更新应**每两天进行一次**。
