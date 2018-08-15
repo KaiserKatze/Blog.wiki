@@ -6,28 +6,35 @@
 工作进程则负责真正的请求处理。工作进程数可以在配置文件中定义，也可以根据 CPU 核数目自动调节。
 ### 安装
 ```bash
-sudo apt install nginx-full
+apt install nginx-full
 ```
 
 安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
 ```bash
-sudo which nginx
-sudo nginx -v
+which nginx
+nginx -v
 ```
 
 ### 常用命令
 启动 nginx 服务：
 ```bash
+service nginx start
+```
+或者
+```bash
 nginx -g daemon on; master_process on;
 ```
+
 快速关闭 nginx 服务器：
 ```bash
 nginx -s stop
 ```
+
 正常关闭 nginx 服务器（等到工作进程处理完现有所有请求以后）：
 ```bash
 nginx -s quit
 ```
+
 >**注意：**
 >以上这个命令应当在（与启动 nginx）相同用户下执行。
 >除此以外，还可以用诸如 `kill` 等 Unix 工具将信号直接送抵 nginx 进程。
@@ -38,10 +45,22 @@ nginx -s quit
 ```bash
 nginx -s reload
 ```
+
 重开 nginx 日志文件：
 ```bash
 nginx -s reopen
 ```
+
+检查 nginx 运行状态：
+```bash
+systemctl status nginx.service
+```
+
+检查 nginx 端口占用状况：
+```bash
+netstat -lnp | grep 'nginx'
+```
+
 ### 配置文件
 >Debian上默认位于 `/etc/nginx/nginx.conf`；其他系统上可能位于 `/usr/local/nginx/conf` 或 `/usr/local/etc/nginx`
 
@@ -145,20 +164,36 @@ server {
 }
 ```
 也就是说，当请求 URI 是 `/` 时，nginx 会把请求转交给后端侦听 `8000` 端口的服务器。
-其中 `https.conf` 代码如下：
+
+### 配置 HTTPS 服务
+如果你还没有 HTTPS 证书，请参考【[0x01F0 获取 HTTPS 证书](https://github.com/donizyo/Blog/wiki/0x01F0-%E8%8E%B7%E5%8F%96-HTTPS-%E8%AF%81%E4%B9%A6)】！
+
+假设你按【0x01F0 获取 HTTPS 证书】这一章所教授的方法，已经申请到了 example.com 专属的 HTTPS 证书；那么接下来这份配置文件（暂且称之为 `https.conf`）可以将你的 HTTPS 证书导入到 nginx 中：
 ```nginx
 # Context: server
 
-ssl_certificate         fullchain.pem;
-ssl_certificate_key     privkey.pem;
+# 告知浏览器本服务器只接收 HTTPS 请求
+# 添加这条语句尽管有时候会带来一些麻烦，但它可以提高 Nginx 服务器的安全性
+# max-age=31536000          有效时间一年
+# includeSubdomains         包括子域名
+add_header Strict-Transport-Security "max-age=31536000; includeSubdomains" always;
+
+ssl_certificate         /etc/letsencrypt/live/example.com/fullchain.pem;
+ssl_certificate_key     /etc/letsencrypt/live/example.com/privkey.pem;
 ssl_session_timeout     1h;
 ssl_session_cache       shared:SSL:50m;
 ssl_session_tickets     off;
 # OCSP Stapling
 ssl_stapling            on;
 ssl_stapling_verify     on;
+#ssl_trusted_certificate /etc/letsencrypt/live/example.com/fullchain.pem;
+
+# 在这里你可以加入其它 DNS 服务器
 resolver                8.8.8.8 80.80.80.80 ipv6=off;
 ```
+
+##### 参考文档
+1. [Mozilla SSL Configuration Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/?server=nginx-1.10.3&openssl=1.0.1f&hsts=yes&profile=modern)
 
 ### 参考文档
 1. [NGINX systemd service file](https://www.nginx.com/resources/wiki/start/topics/examples/systemd/)
