@@ -334,13 +334,58 @@ $http(request).then(cb_success, cb_failure);
 
 首先你需要一个类（Class），用它继承 [`django.test.TestCase`](https://docs.djangoproject.com/en/2.1/topics/testing/tools/#django.test.TestCase)，而 django.test.TestCase 又是 [`unittest.TestCase`](https://docs.python.org/3/library/unittest.html#unittest.TestCase) 的子类（Subclass）。
 
-当你[运行测试]()时，Django 会从项目根路径开始查找所有**名字以 test 开头的文件**，
+当你[运行测试]()时，Django 会从项目根路径开始查找所有**名字以 test 开头的文件**（即 `test*.py`），
 并在其中寻找所有继承 `unittest.TestCase` 的类；
 以此，自动构建并运行测试套件（Test suite）。
 
+> 测试类生存空间：
+> 执行 `startapp` 指令时，新应用中默认会生成一个 `tests.py` 文件，你可以在这里面编写测试类进行测试。
+> 但随着项目扩大，文件数量也会随之增加，因此你最好创建一个测试包（tests package）；
+> 进而把 `tests.py` 分成 `test_models.py`，`test_views.py`，`test_forms.py`，
+> 并把它们放在测试包中，以便分别调试应用的不同部分。
+
+> **警告**！！！
+> 如果你的测试依赖数据库访问，例如_创建（模型）_或_查询（模型）_，
+> 保证你创建的测试类继承自 `django.test.TestCase`，而非 `unittest.TestCase`。
+>
+> 使用 `unittest.TestCase` 可以避免每次测试时因为刷新（flush）数据库产生的开销；
+> 但是如果测试类与数据库进行交互，那么其行为就会严重依赖于执行顺序。
+> 这会导致那些单元测试（Unit test）虽然在孤立测试中通过，却在测试套件中失败。
+
 #### 运行测试
 
+你可以通过执行以下指令运行测试：
+
+```
+./manage.py test
+```
+
+你也可以明示执行哪一项测试：
+
+```
+# 执行 `animals.tests` 模块中的所有测试
+./manage.py test animals.tests
+
+# 执行指定测试用例（包）
+./manage.py test animals
+
+# 执行指定测试用例（类）
+./manage.py test animals.tests.AnimalTestCase
+
+# 执行指定测试方法
+./manage.py test animals.tests.AnimalTestCase.test_animals_can_speak
+
+# 执行指定目录下的测试
+./manage.py test animals/
+
+# 指定文件名，搜索文件并执行其中的测试
+./manage.py test --pattern="tests_*.py"
+```
+
+当你在测试时，按下 <kbd>CTRL + C</kbd>，进程会等待当前正在运行的测试用例结束，优雅地退出（exit gracefully）。
+
 1. [Testing in Django | Django documentation | Django](https://docs.djangoproject.com/zh-hans/2.1/topics/testing/)
+2. [Writing and running tests | Django documentation | Django](https://docs.djangoproject.com/en/2.1/topics/testing/overview/)
 
 ### 参考文档
 1. [WSGI Quick Configuration Guide](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-configuration-guide.html)
