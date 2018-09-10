@@ -260,6 +260,12 @@ var request = {
 $http(request).then(cb_success, cb_failure);
 ```
 
+### 自动化测试
+
+推荐使用 [`unittest`]
+
+1. [Testing in Django | Django documentation | Django](https://docs.djangoproject.com/zh-hans/2.1/topics/testing/)
+
 ### 参考文档
 1. [WSGI Quick Configuration Guide](https://modwsgi.readthedocs.io/en/develop/user-guides/quick-configuration-guide.html)
 2. [Using the Django authentication system](https://docs.djangoproject.com/en/dev/topics/auth/default/)
