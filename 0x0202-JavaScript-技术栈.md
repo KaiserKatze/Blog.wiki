@@ -3,6 +3,7 @@
 
 ### 参考文档
 1. [Standard ECMA-262](http://www.ecma-international.org/publications/standards/Ecma-262.htm)
+2. [The Modern Javascript Tutorial](https://javascript.info/)
 
 # Angular
 
