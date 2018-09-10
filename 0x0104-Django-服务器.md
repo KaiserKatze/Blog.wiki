@@ -1,5 +1,5 @@
 # Django
->django 是基于 [python](https://github.com/donizyo/Blog/wiki/0x0313-Python) 的 Web 框架。
+>[django](https://pypi.org/project/Django/) 是基于 [python](https://github.com/donizyo/Blog/wiki/0x0313-Python) 的 Web 框架。
 >一般将 django 置于 Apache 或 Nginx 后，用于生成内容。
 >django 遵守 BSD 协议，采用 MVC 、 ORM 设计模式。
 
