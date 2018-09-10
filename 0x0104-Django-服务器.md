@@ -332,6 +332,12 @@ $http(request).then(cb_success, cb_failure);
 
 #### 编写测试
 
+首先你需要一个类（Class），用它继承 [`django.test.TestCase`](https://docs.djangoproject.com/en/2.1/topics/testing/tools/#django.test.TestCase)，而 django.test.TestCase 又是 [`unittest.TestCase`](https://docs.python.org/3/library/unittest.html#unittest.TestCase) 的子类（Subclass）。
+
+当你[运行测试]()时，Django 会从项目根路径开始查找所有**名字以 test 开头的文件**，
+并在其中寻找所有继承 `unittest.TestCase` 的类；
+以此，自动构建并运行测试套件（Test suite）。
+
 #### 运行测试
 
 1. [Testing in Django | Django documentation | Django](https://docs.djangoproject.com/zh-hans/2.1/topics/testing/)
