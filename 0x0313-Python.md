@@ -11,4 +11,8 @@
 
 ## 内建库
 
-[内建函数（2. Built-in Functions）](https://docs.python.org/3/library/functions.html)，[算子（10.3. operator）](https://docs.python.org/3.7/library/operator.html)，[单元测试（27.4. unittest）](https://docs.python.org/3/library/unittest.html)。
+- [内建函数（2. Built-in Functions）](https://docs.python.org/3/library/functions.html)
+
+- [算子（10.3. operator）](https://docs.python.org/3.7/library/operator.html)
+
+- [单元测试（27.4. unittest）](https://docs.python.org/3/library/unittest.html)
