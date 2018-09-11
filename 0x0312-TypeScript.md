@@ -23,5 +23,8 @@ npm install -g typescript
 
 
 
-# 参考文档
+## 参考文档
+1. [TypeScript 官方 WIKI](https://github.com/Microsoft/TypeScript/wiki)
 1. [TypeScript 入门教程 | 菜鸟教程](http://www.runoob.com/w3cnote/getting-started-with-typescript.html)
+2. [TypeScript in 5 minutes · TypeScript](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)
+3. [JavaScript · TypeScript Deep Dive](https://legacy.gitbook.com/book/basarat/typescript)
