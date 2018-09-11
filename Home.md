@@ -1,1 +1,1 @@
-Welcome to the Blog wiki!
+[![Yog-Sothoth](https://f4.bcbits.com/img/a1021882000_16.jpg)](https://cryochamber.bandcamp.com/album/yog-sothoth)
