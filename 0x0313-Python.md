@@ -9,7 +9,7 @@
 
 ## 语法
 
-## 内建库
+## 特性
 
 - [内建函数（2. Built-in Functions）](https://docs.python.org/3/library/functions.html)
 
