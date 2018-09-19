@@ -13,6 +13,10 @@
 
 - [内建函数（2. Built-in Functions）](https://docs.python.org/3/library/functions.html)
 
+- [数据模型（3. Data model）](https://docs.python.org/3/reference/datamodel.html)
+
+- [复合语句（8. Compound statements）](https://docs.python.org/3/reference/compound_stmts.html)
+
 - [算子（10.3. operator）](https://docs.python.org/3.7/library/operator.html)
 
 - [单元测试（27.4. unittest）](https://docs.python.org/3/library/unittest.html)
