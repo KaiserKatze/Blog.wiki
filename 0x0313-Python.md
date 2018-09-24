@@ -13,9 +13,13 @@
 
 - [内建函数（2. Built-in Functions）](https://docs.python.org/3/library/functions.html)
 
+- [内建异常（2. Built-in Exceptions）](https://docs.python.org/3/library/exceptions.html)
+
 - [数据模型（3. Data model）](https://docs.python.org/3/reference/datamodel.html)
 
 - [复合语句（8. Compound statements）](https://docs.python.org/3/reference/compound_stmts.html)
+
+- [日期时间（8.7 datetime）](https://docs.python.org/3/library/datetime.html)
 
 - [算子（10.3. operator）](https://docs.python.org/3.7/library/operator.html)
 
