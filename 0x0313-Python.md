@@ -142,8 +142,46 @@ compound_stmt ::=  if_stmt
 suite         ::=  stmt_list NEWLINE | NEWLINE INDENT statement+ DEDENT
 statement     ::=  stmt_list NEWLINE | compound_stmt
 stmt_list     ::=  simple_stmt (";" simple_stmt)* [";"]
+if_stmt ::=  "if" expression ":" suite
+             ("elif" expression ":" suite)*
+             ["else" ":" suite]
+while_stmt ::=  "while" expression ":" suite
+                ["else" ":" suite]
+for_stmt ::=  "for" target_list "in" expression_list ":" suite
+              ["else" ":" suite]
+try_stmt  ::=  try1_stmt | try2_stmt
+try1_stmt ::=  "try" ":" suite
+               ("except" [expression ["as" identifier]] ":" suite)+
+               ["else" ":" suite]
+               ["finally" ":" suite]
+try2_stmt ::=  "try" ":" suite
+               "finally" ":" suite
+with_stmt ::=  "with" with_item ("," with_item)* ":" suite
+with_item ::=  expression ["as" target]
+funcdef                 ::=  [decorators] "def" funcname "(" [parameter_list] ")"
+                             ["->" expression] ":" suite
+decorators              ::=  decorator+
+decorator               ::=  "@" dotted_name ["(" [argument_list [","]] ")"] NEWLINE
+dotted_name             ::=  identifier ("." identifier)*
+parameter_list          ::=  defparameter ("," defparameter)* ["," [parameter_list_starargs]]
+                             | parameter_list_starargs
+parameter_list_starargs ::=  "*" [parameter] ("," defparameter)* ["," ["**" parameter [","]]]
+                             | "**" parameter [","]
+parameter               ::=  identifier [":" expression]
+defparameter            ::=  parameter ["=" expression]
+funcname                ::=  identifier
+classdef    ::=  [decorators] "class" classname [inheritance] ":" suite
+inheritance ::=  "(" [argument_list] ")"
+classname   ::=  identifier
+async_funcdef ::=  [decorators] "async" "def" funcname "(" [parameter_list] ")"
+                   ["->" expression] ":" suite
+async_for_stmt ::=  "async" for_stmt
+async_with_stmt ::=  "async" with_stmt
 
 ```
+
+### 参考文档
+1. [10. Full Grammar specification](https://docs.python.org/3/reference/grammar.html)
 
 ## 算符优先级
 <table>                         
