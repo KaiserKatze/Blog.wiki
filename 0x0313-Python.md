@@ -2,6 +2,174 @@
 
 >python 是一门动态类型解释型编程语言。
 
+## AST
+
+```AST
+# https://docs.python.org/3/reference/expressions.html
+atom      ::=  identifier | literal | enclosure
+enclosure ::=  parenth_form | list_display | dict_display | set_display
+               | generator_expression | yield_atom
+literal ::=  stringliteral | bytesliteral
+             | integer | floatnumber | imagnumber
+parenth_form ::=  "(" [starred_expression] ")"
+comprehension ::=  expression comp_for
+comp_for      ::=  ["async"] "for" target_list "in" or_test [comp_iter]
+comp_iter     ::=  comp_for | comp_if
+comp_if       ::=  "if" expression_nocond [comp_iter]
+list_display ::=  "[" [starred_list | comprehension] "]"
+set_display ::=  "{" (starred_list | comprehension) "}"
+dict_display       ::=  "{" [key_datum_list | dict_comprehension] "}"
+key_datum_list     ::=  key_datum ("," key_datum)* [","]
+key_datum          ::=  expression ":" expression | "**" or_expr
+dict_comprehension ::=  expression ":" expression comp_for
+generator_expression ::=  "(" expression comp_for ")"
+yield_atom       ::=  "(" yield_expression ")"
+yield_expression ::=  "yield" [expression_list | "from" expression]
+primary ::=  atom | attributeref | subscription | slicing | call
+attributeref ::=  primary "." identifier
+subscription ::=  primary "[" expression_list "]"
+slicing      ::=  primary "[" slice_list "]"
+slice_list   ::=  slice_item ("," slice_item)* [","]
+slice_item   ::=  expression | proper_slice
+proper_slice ::=  [lower_bound] ":" [upper_bound] [ ":" [stride] ]
+lower_bound  ::=  expression
+upper_bound  ::=  expression
+stride       ::=  expression
+call                 ::=  primary "(" [argument_list [","] | comprehension] ")"
+argument_list        ::=  positional_arguments ["," starred_and_keywords]
+                            ["," keywords_arguments]
+                          | starred_and_keywords ["," keywords_arguments]
+                          | keywords_arguments
+positional_arguments ::=  ["*"] expression ("," ["*"] expression)*
+starred_and_keywords ::=  ("*" expression | keyword_item)
+                          ("," "*" expression | "," keyword_item)*
+keywords_arguments   ::=  (keyword_item | "**" expression)
+                          ("," keyword_item | "," "**" expression)*
+keyword_item         ::=  identifier "=" expression
+await_expr ::=  "await" primary
+power ::=  (await_expr | primary) ["**" u_expr]
+u_expr ::=  power | "-" u_expr | "+" u_expr | "~" u_expr
+m_expr ::=  u_expr | m_expr "*" u_expr | m_expr "@" m_expr |
+            m_expr "//" u_expr | m_expr "/" u_expr |
+            m_expr "%" u_expr
+a_expr ::=  m_expr | a_expr "+" m_expr | a_expr "-" m_expr
+shift_expr ::=  a_expr | shift_expr ("<<" | ">>") a_expr
+and_expr ::=  shift_expr | and_expr "&" shift_expr
+xor_expr ::=  and_expr | xor_expr "^" and_expr
+or_expr  ::=  xor_expr | or_expr "|" xor_expr
+comparison    ::=  or_expr (comp_operator or_expr)*
+comp_operator ::=  "<" | ">" | "==" | ">=" | "<=" | "!="
+                   | "is" ["not"] | ["not"] "in"
+or_test  ::=  and_test | or_test "or" and_test
+and_test ::=  not_test | and_test "and" not_test
+not_test ::=  comparison | "not" not_test
+conditional_expression ::=  or_test ["if" or_test "else" expression]
+expression             ::=  conditional_expression | lambda_expr
+expression_nocond      ::=  or_test | lambda_expr_nocond
+lambda_expr        ::=  "lambda" [parameter_list]: expression
+lambda_expr_nocond ::=  "lambda" [parameter_list]: expression_nocond
+expression_list    ::=  expression ("," expression)* [","]
+starred_list       ::=  starred_item ("," starred_item)* [","]
+starred_expression ::=  expression | (starred_item ",")* [starred_item]
+starred_item       ::=  expression | "*" or_expr
+
+# https://docs.python.org/3/reference/simple_stmts.html
+simple_stmt ::=  expression_stmt
+                 | assert_stmt
+                 | assignment_stmt
+                 | augmented_assignment_stmt
+                 | annotated_assignment_stmt
+                 | pass_stmt
+                 | del_stmt
+                 | return_stmt
+                 | yield_stmt
+                 | raise_stmt
+                 | break_stmt
+                 | continue_stmt
+                 | import_stmt
+                 | global_stmt
+                 | nonlocal_stmt
+expression_stmt ::=  starred_expression
+assignment_stmt ::=  (target_list "=")+ (starred_expression | yield_expression)
+target_list     ::=  target ("," target)* [","]
+target          ::=  identifier
+                     | "(" [target_list] ")"
+                     | "[" [target_list] "]"
+                     | attributeref
+                     | subscription
+                     | slicing
+                     | "*" target
+augmented_assignment_stmt ::=  augtarget augop (expression_list | yield_expression)
+augtarget                 ::=  identifier | attributeref | subscription | slicing
+augop                     ::=  "+=" | "-=" | "*=" | "@=" | "/=" | "//=" | "%=" | "**="
+                               | ">>=" | "<<=" | "&=" | "^=" | "|="
+annotated_assignment_stmt ::=  augtarget ":" expression ["=" expression]
+assert_stmt ::=  "assert" expression ["," expression]
+pass_stmt ::=  "pass"
+del_stmt ::=  "del" target_list
+return_stmt ::=  "return" [expression_list]
+yield_stmt ::=  yield_expression
+raise_stmt ::=  "raise" [expression ["from" expression]]
+break_stmt ::=  "break"
+continue_stmt ::=  "continue"
+import_stmt     ::=  "import" module ["as" identifier] ("," module ["as" identifier])*
+                     | "from" relative_module "import" identifier ["as" identifier]
+                     ("," identifier ["as" identifier])*
+                     | "from" relative_module "import" "(" identifier ["as" identifier]
+                     ("," identifier ["as" identifier])* [","] ")"
+                     | "from" module "import" "*"
+module          ::=  (identifier ".")* identifier
+relative_module ::=  "."* module | "."+
+future_stmt ::=  "from" "__future__" "import" feature ["as" identifier]
+                 ("," feature ["as" identifier])*
+                 | "from" "__future__" "import" "(" feature ["as" identifier]
+                 ("," feature ["as" identifier])* [","] ")"
+feature     ::=  identifier
+global_stmt ::=  "global" identifier ("," identifier)*
+nonlocal_stmt ::=  "nonlocal" identifier ("," identifier)*
+
+# https://docs.python.org/3/reference/compound_stmts.html
+compound_stmt ::=  if_stmt
+                   | while_stmt
+                   | for_stmt
+                   | try_stmt
+                   | with_stmt
+                   | funcdef
+                   | classdef
+                   | async_with_stmt
+                   | async_for_stmt
+                   | async_funcdef
+suite         ::=  stmt_list NEWLINE | NEWLINE INDENT statement+ DEDENT
+statement     ::=  stmt_list NEWLINE | compound_stmt
+stmt_list     ::=  simple_stmt (";" simple_stmt)* [";"]
+
+```
+
+## 算符优先级
+<table>                         
+<tr>    <th>    Operator    </th>   <th>    Description </th>   </tr>
+<tr>    <td>    lambda  </td>   <td>    Lambda expression   </td>   </tr>
+<tr>    <td>    if – else   </td>   <td>    Conditional expression  </td>   </tr>
+<tr>    <td>    or  </td>   <td>    Boolean OR  </td>   </tr>
+<tr>    <td>    and </td>   <td>    Boolean AND </td>   </tr>
+<tr>    <td>    not x   </td>   <td>    Boolean NOT </td>   </tr>
+<tr>    <td>    in, not in, is, is not, <, <=, >, >=, !=, ==    </td>   <td>    Comparisons, including membership tests and identity tests  </td>   </tr>
+<tr>    <td>    |   </td>   <td>    Bitwise OR  </td>   </tr>
+<tr>    <td>    ^   </td>   <td>    Bitwise XOR </td>   </tr>
+<tr>    <td>    &   </td>   <td>    Bitwise AND </td>   </tr>
+<tr>    <td>    <<, >>  </td>   <td>    Shifts  </td>   </tr>
+<tr>    <td>    +, -    </td>   <td>    Addition and subtraction    </td>   </tr>
+<tr>    <td>    *, @, /, //, %  </td>   <td>    Multiplication, matrix multiplication, division, floor division, remainder [5]  </td>   </tr>
+<tr>    <td>    +x, -x, ~x  </td>   <td>    Positive, negative, bitwise NOT </td>   </tr>
+<tr>    <td>    **  </td>   <td>    Exponentiation [6]  </td>   </tr>
+<tr>    <td>    await x </td>   <td>    Await expression    </td>   </tr>
+<tr>    <td>    x[index], x[index:index], x(arguments...), x.attribute  </td>   <td>    Subscription, slicing, call, attribute reference    </td>   </tr>
+<tr>    <td>    (expressions...), [expressions...], {key: value...},{expressions...}    </td>   <td>    Binding or tuple display, list display, dictionary display, set display </td>   </tr>
+</table>                            
+
+### 参考文档
+1. [6.16. Operator precedence](https://docs.python.org/3/reference/expressions.html#operator-precedence)
+
 ## 搭建运行环境
 
 ### 安装 python
