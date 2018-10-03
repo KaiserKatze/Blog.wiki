@@ -153,15 +153,15 @@ stmt_list     ::=  simple_stmt (";" simple_stmt)* [";"]
 <tr>    <td>    or  </td>   <td>    Boolean OR  </td>   </tr>
 <tr>    <td>    and </td>   <td>    Boolean AND </td>   </tr>
 <tr>    <td>    not x   </td>   <td>    Boolean NOT </td>   </tr>
-<tr>    <td>    in, not in, is, is not, <, <=, >, >=, !=, ==    </td>   <td>    Comparisons, including membership tests and identity tests  </td>   </tr>
+<tr>    <td>    in, not in, is, is not, &lt;, &lt;&#61;, &gt;, &gt;&#61;, !&#61;, &#61;&#61;    </td>   <td>    Comparisons, including membership tests and identity tests  </td>   </tr>
 <tr>    <td>    |   </td>   <td>    Bitwise OR  </td>   </tr>
 <tr>    <td>    ^   </td>   <td>    Bitwise XOR </td>   </tr>
 <tr>    <td>    &amp;   </td>   <td>    Bitwise AND </td>   </tr>
 <tr>    <td>    &lt;&lt;, &gt;&gt;  </td>   <td>    Shifts  </td>   </tr>
 <tr>    <td>    +, -    </td>   <td>    Addition and subtraction    </td>   </tr>
-<tr>    <td>    *, @, /, //, %  </td>   <td>    Multiplication, matrix multiplication, division, floor division, remainder [5]  </td>   </tr>
+<tr>    <td>    *, @, /, //, %  </td>   <td>    Multiplication, matrix multiplication, division, floor division, remainder <a href="https://docs.python.org/3/reference/expressions.html#id21">[5]</a>  </td>   </tr>
 <tr>    <td>    +x, -x, ~x  </td>   <td>    Positive, negative, bitwise NOT </td>   </tr>
-<tr>    <td>    **  </td>   <td>    Exponentiation [6]  </td>   </tr>
+<tr>    <td>    **  </td>   <td>    Exponentiation <a href="https://docs.python.org/3/reference/expressions.html#id22">[6]</a>  </td>   </tr>
 <tr>    <td>    await x </td>   <td>    Await expression    </td>   </tr>
 <tr>    <td>    x[index], x[index:index], x(arguments...), x.attribute  </td>   <td>    Subscription, slicing, call, attribute reference    </td>   </tr>
 <tr>    <td>    (expressions...), [expressions...], {key: value...},{expressions...}    </td>   <td>    Binding or tuple display, list display, dictionary display, set display </td>   </tr>
