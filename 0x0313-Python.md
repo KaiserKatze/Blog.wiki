@@ -230,3 +230,5 @@ async_with_stmt ::=  "async" with_stmt
 - [算子（10.3. operator）](https://docs.python.org/3.7/library/operator.html)
 
 - [单元测试（27.4. unittest）](https://docs.python.org/3/library/unittest.html)
+
+- [Glossary](https://docs.python.org/3/glossary.html)
