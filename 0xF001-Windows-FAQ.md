@@ -1,0 +1,1 @@
+1. [How to Rename User Profile Directory in Windows 10, 8 and 7 | Password Recovery](https://www.top-password.com/blog/rename-user-profile-directory-in-windows/)
