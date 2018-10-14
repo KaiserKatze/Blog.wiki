@@ -235,4 +235,5 @@ async_with_stmt ::=  "async" with_stmt
 
 ## 代码风格
 
+1. [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
 1. [PEP 257 -- Docstring Conventions](https://www.python.org/dev/peps/pep-0257/)
