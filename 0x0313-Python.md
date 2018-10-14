@@ -232,3 +232,7 @@ async_with_stmt ::=  "async" with_stmt
 - [单元测试（27.4. unittest）](https://docs.python.org/3/library/unittest.html)
 
 - [Glossary](https://docs.python.org/3/glossary.html)
+
+## 代码风格
+
+1. [PEP 257 -- Docstring Conventions](https://www.python.org/dev/peps/pep-0257/)
