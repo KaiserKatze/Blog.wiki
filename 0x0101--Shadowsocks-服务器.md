@@ -66,6 +66,8 @@ ss-server -c /etc/shadowsocks-libev/config.json -u
 ```bash
 # 开启
 sudo service shadowsocks-libev start
+# 查看状态
+systemctl status shadowsocks-libev
 ```
 
 #### 透明代理
