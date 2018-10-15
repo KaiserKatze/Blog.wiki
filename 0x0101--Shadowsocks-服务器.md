@@ -119,6 +119,9 @@ tail -F /var/log/shadowsocks.log | python autoban.py >log 2>log &
 sudo apt-get install denyhosts
 ```
 
+### 关于防火墙
+_记得为 Shadowsocks 提供可用的端口。_
+
 ### 参考文档
 1. [SOCKS Protocol Version 5 (RFC 1928)](https://tools.ietf.org/html/rfc1928)
 2. [SOCKS Method Value](http://www.iana.org/assignments/socks-methods/socks-methods.xhtml)
