@@ -100,6 +100,42 @@ Congratulations, all renewals succeeded. The following certs have been renewed:
   /etc/letsencrypt/live/example.com/fullchain.pem (success)
 ```
 
+如果出现以下问题，
+```
+$ sudo certbot renew --dry-run
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+-------------------------------------------------------------------------------
+Processing /etc/letsencrypt/renewal/example.com.conf
+-------------------------------------------------------------------------------
+Cert is due for renewal, auto-renewing...
+Renewing an existing certificate
+Performing the following challenges:
+tls-sni-01 challenge for example.com
+
+-------------------------------------------------------------------------------
+The program nginx (process ID 591) is already listening on TCP port 443. This
+will prevent us from binding to that port. Please stop the nginx program
+temporarily and then try again. For automated renewal, you may want to use a
+script that stops and starts your webserver. You can find an example at
+https://certbot.eff.org/docs/using.html#renewal . Alternatively you can use the
+webroot plugin to renew without needing to stop and start your webserver.
+-------------------------------------------------------------------------------
+Cleaning up challenges
+Attempting to renew cert from /etc/letsencrypt/renewal/example.com.conf produced                             an unexpected error: At least one of the required ports is already taken.. Skipp                             ing.
+** DRY RUN: simulating 'certbot renew' close to cert expiry
+**          (The test certificates below have not been saved.)
+
+All renewal attempts failed. The following certs could not be renewed:
+  /etc/letsencrypt/live/example.com/fullchain.pem (failure)
+** DRY RUN: simulating 'certbot renew' close to cert expiry
+**          (The test certificates above have not been saved.)
+1 renew failure(s), 0 parse failure(s)
+```
+说明你忘记释放网络端口了！
+
+终止 `nginx` 等占用端口的进程，重新运行一次 `sudo certbot renew` 指令。
+
 #### 自动更新
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
 
