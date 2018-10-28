@@ -23,6 +23,11 @@ sudo certbot certonly --standalone -d example.com -d www.example.com
 sudo certbot certonly --webroot -w /var/www/example -d example.com -d www.example.com -w /var/www/thing -d thing.is -d m.thing.is
 ```
 这里我们采用第二种方法，先关闭 Nginx 服务再运行 certbot 即可。
+```bash
+sudo service nginx stop
+# 或者
+sudo nginx -s quit
+```
 
 一旦运行 certbot，它会向证书颁发机构的服务器发出测试申请。
 收到申请后，服务器会向本机发送数据包、进行各种测试。
