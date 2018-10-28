@@ -73,6 +73,33 @@ Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`
 #### 配置服务器
 成功获取 HTTPS 证书后，你就可以在自己的服务器上提供 HTTPS 服务了。具体配置步骤参见【[0x0102 Nginx 服务器 - 配置 HTTPS 服务](https://github.com/donizyo/Blog/wiki/0x0102-Nginx-%E6%9C%8D%E5%8A%A1%E5%99%A8/_edit#%E9%85%8D%E7%BD%AE-https-%E6%9C%8D%E5%8A%A1)】！
 
+#### 手动更新
+运行 `sudo certbot renew` 进行手动更新，输出结果应该为：
+```
+$ sudo certbot renew
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+-------------------------------------------------------------------------------
+Processing /etc/letsencrypt/renewal/example.com.conf
+-------------------------------------------------------------------------------
+Cert is due for renewal, auto-renewing...
+Renewing an existing certificate
+Performing the following challenges:
+tls-sni-01 challenge for example.com
+Waiting for verification...
+Cleaning up challenges
+Generating key (2048 bits): /etc/letsencrypt/keys/0002_key-certbot.pem
+Creating CSR: /etc/letsencrypt/csr/0002_csr-certbot.pem
+
+-------------------------------------------------------------------------------
+new certificate deployed without reload, fullchain is
+/etc/letsencrypt/live/example.com/fullchain.pem
+-------------------------------------------------------------------------------
+
+Congratulations, all renewals succeeded. The following certs have been renewed:
+  /etc/letsencrypt/live/example.com/fullchain.pem (success)
+```
+
 #### 自动更新
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
 
