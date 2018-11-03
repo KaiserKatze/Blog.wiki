@@ -103,6 +103,9 @@ export class AppComponent {
 |`tsconfig.json`|TypeScript 编译器配置文件，供你的 IDE 使用|
 |`tslint.json`|Lint 配置文件，用于 [TSLink](https://palantir.github.io/tslint/) 和 [Codelyzer](http://codelyzer.com/)，在你运行 `ng lint` 时会被调用。Lint 能帮助你维护代码风格一致性|
 
+### 参考文档
+1. [Understanding the Angular CLI Workspace File](https://nitayneeman.com/posts/understanding-the-angular-cli-workspace-file/)
+
 ## 创建组件（component）
 ```bash
 ng generate component <component-name>
