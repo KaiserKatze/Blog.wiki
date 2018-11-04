@@ -1,1 +1,1 @@
-[![Yog-Sothoth](https://f4.bcbits.com/img/a1021882000_16.jpg)](https://cryochamber.bandcamp.com/album/yog-sothoth)
+![medjed-with-osiris](https://user-images.githubusercontent.com/2248674/47966330-270ce580-e08c-11e8-9694-d8853fe6403b.jpg)
