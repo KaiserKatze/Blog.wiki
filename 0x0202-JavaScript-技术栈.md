@@ -15,9 +15,21 @@ RxJS 为处理事件提供了功能强大的函数式方法。
 
 ## 目录
 
-1.0 算符
-2.0 概念
-3.0 用例
+<pre>
+1.0 <a href="Complete listing in alphabetical order">算符</a>
+1.1 合并（Combination）
+1.2 条件（Conditional）
+1.3 创建（Creation）
+1.4 除错（Error Handling）
+1.5 多播（Multicasting）
+1.6 过滤（Filtering）
+1.7 转换（Transformation）
+1.8 效用（Utility）
+
+2.0 <a href="https://www.learnrxjs.io/concepts/">概念</a>
+
+3.0 <a href="https://www.learnrxjs.io/recipes/">用例</a>
+</pre>
 
 ## 参考文档
 
