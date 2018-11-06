@@ -16,7 +16,7 @@ RxJS 为处理事件提供了功能强大的函数式方法。
 ## 目录
 
 <pre>
-1.0 <a href="Complete listing in alphabetical order">算符</a>
+1.0 <a href="https://www.learnrxjs.io/operators/complete.html">算符</a>
 1.1 合并（Combination）
 1.2 条件（Conditional）
 1.3 创建（Creation）
