@@ -1,9 +1,28 @@
 # ECMAScript 标准/规范
 其最新标准为是该系列的第 8 版本（于 2017 年 6 月发布）。
 
-### 参考文档
+## 参考文档
 1. [Standard ECMA-262](http://www.ecma-international.org/publications/standards/Ecma-262.htm)
 2. [The Modern Javascript Tutorial](https://javascript.info/)
+
+# RxJS
+
+RxJS 为处理事件提供了功能强大的函数式方法。
+除了可以在 JavaScript 技术栈下使用 Rx 框架外，
+在[其他多种语言](http://reactivex.io/languages.html)（如 C++，Java 等）的技术栈下也都可以使用该框架。
+
+本章节主要探讨的是 JavaScript 技术栈下的 RxJS 框架。
+
+## 目录
+
+1.0 算符
+2.0 概念
+3.0 用例
+
+## 参考文档
+
+1. [Introduction · learn-rxjs](https://www.learnrxjs.io/)
+2. [RxMarbles: Interactive diagrams of Rx Observables](http://rxmarbles.com/)
 
 # Angular
 
