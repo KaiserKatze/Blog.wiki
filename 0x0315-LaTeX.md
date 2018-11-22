@@ -1,5 +1,7 @@
 # LaTeX
 
+强烈建议阅读 [Learn LaTeX in 30 minutes - Overleaf, Online LaTeX Editor](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes)。
+
 ## 特殊字符
 以下字符在 LaTeX 中有特殊含义，想要正常输入它们的话，必须使用转义字符：
 <table>
