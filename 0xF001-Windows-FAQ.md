@@ -1,3 +1,10 @@
+<h1>如何进入安全模式</h1>
+在启动装有 Windows 系统的计算机时，
+按下功能键 <kbd>F8</kbd> 进入 Windows 系统高级选项菜单。
+
+## 参考文档
+1. [高级启动选项（包括安全模式） - Windows 帮助](https://support.microsoft.com/zh-cn/help/17419/windows-7-advanced-startup-options-safe-mode)
+
 <h1 title="How to Rename User Profile Directory in Windows 10, 8 and 7">在 Windows 7 - 10 系统上重命名用户目录</h1>
 
 <ol>
@@ -31,5 +38,5 @@
 </li>
 </ol>
 
-## Reference
+## 参考文档
 1. [How to Rename User Profile Directory in Windows 10, 8 and 7 | Password Recovery](https://www.top-password.com/blog/rename-user-profile-directory-in-windows/)
