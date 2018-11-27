@@ -46,7 +46,14 @@ net localgroup administratos [name] /add
 
 ![点击用户](https://user-images.githubusercontent.com/2248674/49067189-48618b80-f25e-11e8-9422-012d8357bf2e.png)
 
+从中间列表中，选中需要修改密码的用户，单击鼠标右键打开快捷菜单，
+点击其中的 **“设置密码(S)...”**；
 
+![设置密码](https://user-images.githubusercontent.com/2248674/49067370-d9d0fd80-f25e-11e8-9d51-69ace811ad2f.png)
+
+点击 “继续”，进入密码修改界面，设置好新密码以后点击 “确认” 按钮就完成。
+
+![default](https://user-images.githubusercontent.com/2248674/49067423-08e76f00-f25f-11e8-8e46-363c6739b402.png)
 
 <h1 title="How to Rename User Profile Directory in Windows 10, 8 and 7">在 Windows 7 - 10 系统上重命名用户目录</h1>
 
