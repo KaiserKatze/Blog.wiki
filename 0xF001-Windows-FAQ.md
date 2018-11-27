@@ -1,9 +1,33 @@
-<h1>如何进入安全模式</h1>
-在启动装有 Windows 系统的计算机时，
-按下功能键 <kbd>F8</kbd> 进入 Windows 系统高级选项菜单。
+# 从零新建 Windows 管理员账户
+在启动计算机时，按下功能键 <kbd>F8</kbd> 进入 Windows 系统高级选项菜单。
+
+按动方向键，从菜单中选择**“带有命令提示符的安全模式”**，再按下回车键确认。
+
+在进入登录界面后，打开命令行（CMD），输入以下指令：
+```cmd
+net user [name] [password] /add
+net localgroup administratos [name] /add
+```
+以上两行命令的作用分别是：添加用户，将用户权限提升为管理员
 
 ## 参考文档
 1. [高级启动选项（包括安全模式） - Windows 帮助](https://support.microsoft.com/zh-cn/help/17419/windows-7-advanced-startup-options-safe-mode)
+
+# 修改隐藏用户的密码
+按下 <kbd>Win + R</kbd> 组合键，输入 `mmc.exe` 以后按回车键确认。
+
+打开 Microsoft 管理控制台窗口后，
+点击菜单栏中的 **“文件”** 菜单并点击菜单中的 **“添加/删除管理单元”** （组合键 <kbd> Ctrl + M</kbd>）。
+
+在 “添加或删除管理单元” 面板左侧，
+找到并选中 **“本地用户和组”**，
+点击 “添加” 按钮；
+在弹出的 “选择目标机器” 面板上，
+确认 “这个管理单元将始终管理” 区域选择的是 “本地计算机（运行此控制台的计算机）”， 
+点击 “完成” 按钮关闭 “选择目标机器” 面板；
+再点击 “完成” 按钮关闭 “添加或删除管理单元” 面板。
+
+
 
 <h1 title="How to Rename User Profile Directory in Windows 10, 8 and 7">在 Windows 7 - 10 系统上重命名用户目录</h1>
 
