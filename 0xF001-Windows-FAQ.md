@@ -55,7 +55,7 @@ net localgroup administratos [name] /add
 
 ![default](https://user-images.githubusercontent.com/2248674/49067423-08e76f00-f25f-11e8-8e46-363c6739b402.png)
 
-最后要关闭 Microsoft 管理控制台窗口。
+最后要关闭 Microsoft 管理控制台窗口，选 “否” 即可。
 
 ![关闭 Microsoft 管理控制台窗口](https://user-images.githubusercontent.com/2248674/49067673-ab075700-f25f-11e8-82fe-239836a79036.png)
 
