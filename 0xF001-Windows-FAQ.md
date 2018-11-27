@@ -16,16 +16,35 @@ net localgroup administratos [name] /add
 # 修改隐藏用户的密码
 按下 <kbd>Win + R</kbd> 组合键，输入 `mmc.exe` 以后按回车键确认。
 
+![运行 mmc.exe](https://user-images.githubusercontent.com/2248674/49066942-96c25a80-f25d-11e8-968f-c2711ebeb5e0.png)
+
+![Microsoft 管理控制台](https://user-images.githubusercontent.com/2248674/49067004-c1141800-f25d-11e8-8c04-514e5406d8c5.png)
+
 打开 Microsoft 管理控制台窗口后，
 点击菜单栏中的 **“文件”** 菜单并点击菜单中的 **“添加/删除管理单元”** （组合键 <kbd> Ctrl + M</kbd>）。
+
+![添加或删除管理单元](https://user-images.githubusercontent.com/2248674/49067083-f9b3f180-f25d-11e8-961c-e2826fb272d4.png)
 
 在 “添加或删除管理单元” 面板左侧，
 找到并选中 **“本地用户和组”**，
 点击 “添加” 按钮；
+
+![选择目标机器](https://user-images.githubusercontent.com/2248674/49067092-fde00f00-f25d-11e8-8259-bb2cbb3540b2.png)
+
 在弹出的 “选择目标机器” 面板上，
-确认 “这个管理单元将始终管理” 区域选择的是 “本地计算机（运行此控制台的计算机）”， 
+确认 “这个管理单元将始终管理” 区域选择的是 “本地计算机(运行此控制台的计算机)”， 
 点击 “完成” 按钮关闭 “选择目标机器” 面板；
+
+![添加或删除管理单元](https://user-images.githubusercontent.com/2248674/49067099-03d5f000-f25e-11e8-8365-fc0eabbed284.png)
+
 再点击 “完成” 按钮关闭 “添加或删除管理单元” 面板。
+
+![default](https://user-images.githubusercontent.com/2248674/49067106-0afcfe00-f25e-11e8-9618-eb580063843d.png)
+
+这样就回到了 Microsoft 管理控制台窗口，
+单击左侧 “控制台根节点” 下方 “本地用户和组(本地)” 中的 “用户”；
+
+![点击用户](https://user-images.githubusercontent.com/2248674/49067189-48618b80-f25e-11e8-9422-012d8357bf2e.png)
 
 
 
