@@ -233,6 +233,10 @@ async_with_stmt ::=  "async" with_stmt
 
 - [Glossary](https://docs.python.org/3/glossary.html)
 
+## 规约
+
+- [PEP 484 -- Type Hints](https://www.python.org/dev/peps/pep-0484/)
+
 ## 代码风格
 
 1. [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
