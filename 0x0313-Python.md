@@ -235,9 +235,7 @@ async_with_stmt ::=  "async" with_stmt
 
 ## 规约
 
+- [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
+- [PEP 257 -- Docstring Conventions](https://www.python.org/dev/peps/pep-0257/)
+- [PEP 492 -- Coroutines with async and await syntax](https://www.python.org/dev/peps/pep-0492/)
 - [PEP 484 -- Type Hints](https://www.python.org/dev/peps/pep-0484/)
-
-## 代码风格
-
-1. [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
-1. [PEP 257 -- Docstring Conventions](https://www.python.org/dev/peps/pep-0257/)
