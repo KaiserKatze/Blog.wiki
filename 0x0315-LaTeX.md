@@ -3,6 +3,7 @@
 强烈建议阅读：
 1. [Learn LaTeX in 30 minutes - Overleaf, Online LaTeX Editor](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes)
 2. [LaTeX - Wikibooks, open books for an open world](https://en.wikibooks.org/wiki/LaTeX)
+3. [Formatting Information: An introduction to typesetting with LATEX](http://latex.silmaril.ie/formattinginformation/index.html)
 
 ## 文档结构
 首先你需要了解，凡是 LaTeX 都有一定的文档结构。
