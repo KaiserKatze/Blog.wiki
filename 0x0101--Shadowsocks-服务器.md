@@ -168,3 +168,8 @@ sudo bash go.sh
 Linux 配置文件路径：
 `/etc/v2ray/config.json`
 `/usr/bin/v2ray/geosite.dat`
+
+检测配置文件是否正确：
+```bash
+/usr/bin/v2ray/v2ray -test -config /etc/v2ray/config.json
+```
