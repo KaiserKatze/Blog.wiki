@@ -1,3 +1,5 @@
+# Shadowsocks
+
 >[Shadowsocks](https://github.com/shadowsocks/shadowsocks) 是一款应用软件，实现 [SOCKS5](https://en.wikipedia.org/wiki/SOCKS) 框架；可以方便而安全地穿透防火墙，实现客户端与服务端之间的 TCP 和 UDP 通信。
 
 ### 架设 Shadowsocks 服务端
@@ -131,3 +133,38 @@ _记得为 Shadowsocks 提供可用的端口。_
 6. [Securing Public Shadowsocks](https://github.com/shadowsocks/shadowsocks/wiki/Securing-Public-Shadowsocks-Server)
 7. [V2Ray 配置指南](https://toutyrater.github.io/)
 8. [Proxifier+Shadowshocks系统全局代理的正确姿势](http://blackwolfsec.cc/2016/09/19/Proxifier_Shadowshocks/)
+
+# v2ray
+
+本节以 Windows 平台为客户端平台，以 Linux 平台为服务端平台。
+
+## 下载 v2ray
+
+在 Windows 平台上，从 Github 下载：
+
+https://github.com/v2ray/v2ray-core/releases
+
+在 Linux 平台上，利用脚本下载：
+
+```bash
+# 下载安装脚本
+wget https://install.direct/go.sh
+# 初次运行，安装 v2ray
+sudo bash go.sh
+
+# 启动 v2ray
+sudo systemctl start v2ray
+# 停止 v2ray
+sudo systemctl stop v2ray
+# 重启 v2ray
+sudo systemctl restart v2ray
+
+# 再次运行，更新 v2ray
+sudo bash go.sh
+```
+
+## 配置
+
+Linux 配置文件路径：
+`/etc/v2ray/config.json`
+`/usr/bin/v2ray/geosite.dat`
