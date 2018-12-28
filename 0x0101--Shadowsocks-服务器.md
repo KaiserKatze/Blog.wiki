@@ -2,7 +2,7 @@
 
 >[Shadowsocks](https://github.com/shadowsocks/shadowsocks) 是一款应用软件，实现 [SOCKS5](https://en.wikipedia.org/wiki/SOCKS) 框架；可以方便而安全地穿透防火墙，实现客户端与服务端之间的 TCP 和 UDP 通信。
 
-### 架设 Shadowsocks 服务端
+## 架设 Shadowsocks 服务端
 架设 Shadowsocks 服务端，首先需要安装 python 运行环境。
 ```bash
 sudo apt-get install python-pip
@@ -49,9 +49,18 @@ sudo ldconfig
 ```
 更多高级用法，访问[官方维基](https://github.com/shadowsocks/shadowsocks/wiki)。
 
-### 换用 `shadowsocks-libev`
-shadowsocks libev版本的特点是内存占用小（600k左右），低 CPU 消耗。
-#### 使用程序包
+## 参考文档
+1. [SOCKS Protocol Version 5 (RFC 1928)](https://tools.ietf.org/html/rfc1928)
+2. [SOCKS Method Value](http://www.iana.org/assignments/socks-methods/socks-methods.xhtml)
+3. [Username/Password Authentication for SOCKS V5 (RFC 1929)](https://tools.ietf.org/html/rfc1929)
+4. [GSS-API Authentication Method for SOCKS Version 5 (RFC 1961)](https://tools.ietf.org/html/rfc1961)
+5. [Challenge-Handshake Authentication Protocol for SOCKS V5](https://tools.ietf.org/html/draft-ietf-aft-socks-chap-01)
+
+
+# shadowsocks-libev
+_shadowsocks-libev_ 版本的特点是内存占用小（600k左右），低 CPU 消耗。
+
+## 安装
 ```bash
 # Debian 9
 sudo sh -c 'printf "deb http://deb.debian.org/debian stretch-backports main" > /etc/apt/sources.list.d/stretch-backports.list'
@@ -59,12 +68,12 @@ sudo apt update
 sudo apt -t stretch-backports install shadowsocks-libev
 ```
 
-#### 测试运行
+## 测试运行
 ```bash
 ss-server -c /etc/shadowsocks-libev/config.json -u
 ```
 
-#### 后台运行
+## 后台运行
 ```bash
 # 开启
 sudo service shadowsocks-libev start
@@ -72,7 +81,7 @@ sudo service shadowsocks-libev start
 systemctl status shadowsocks-libev
 ```
 
-#### 透明代理
+## 透明代理
 即在路由器运行 shadowsocks-libev，对经过路由的所有流量进行鉴别
 ```bash
 # Create new chain
@@ -111,34 +120,14 @@ iptables -t mangle -A PREROUTING -j SHADOWSOCKS
 ss-redir -u -c /etc/config/shadowsocks.json -f /var/run/shadowsocks.pid
 ```
 
-### 预防暴力破解密码
-预防暴力破解 Shadowsocks 服务密码：
-```bash
-tail -F /var/log/shadowsocks.log | python autoban.py >log 2>log &
-```
-安装 denyhosts 预防暴力破解 ssh 密码：
-```bash
-sudo apt-get install denyhosts
-```
-
-### 关于防火墙
-_记得为 Shadowsocks 提供可用的端口。_
-
-### 参考文档
-1. [SOCKS Protocol Version 5 (RFC 1928)](https://tools.ietf.org/html/rfc1928)
-2. [SOCKS Method Value](http://www.iana.org/assignments/socks-methods/socks-methods.xhtml)
-3. [Username/Password Authentication for SOCKS V5 (RFC 1929)](https://tools.ietf.org/html/rfc1929)
-4. [GSS-API Authentication Method for SOCKS Version 5 (RFC 1961)](https://tools.ietf.org/html/rfc1961)
-5. [Challenge-Handshake Authentication Protocol for SOCKS V5](https://tools.ietf.org/html/draft-ietf-aft-socks-chap-01)
-6. [Securing Public Shadowsocks](https://github.com/shadowsocks/shadowsocks/wiki/Securing-Public-Shadowsocks-Server)
-7. [V2Ray 配置指南](https://toutyrater.github.io/)
-8. [Proxifier+Shadowshocks系统全局代理的正确姿势](http://blackwolfsec.cc/2016/09/19/Proxifier_Shadowshocks/)
+## 参考文档
+1. [Proxifier+Shadowshocks系统全局代理的正确姿势](http://blackwolfsec.cc/2016/09/19/Proxifier_Shadowshocks/)
 
 # v2ray
 
 本节以 Windows 平台为客户端平台，以 Linux 平台为服务端平台。
 
-## 下载 v2ray
+## 下载
 
 在 Windows 平台上，从 Github 下载：
 
@@ -173,3 +162,24 @@ Linux 配置文件路径：
 ```bash
 /usr/bin/v2ray/v2ray -test -config /etc/v2ray/config.json
 ```
+
+## 参考文档
+1. [V2Ray 配置指南](https://toutyrater.github.io/)
+
+# 关于防火墙
+
+切记使用 iptables 或 ufw 为 Shadowsocks 或 v2ray 提供可用的端口。
+
+# 预防暴力破解密码
+
+预防暴力破解 Shadowsocks 服务密码：
+```bash
+tail -F /var/log/shadowsocks.log | python autoban.py >log 2>log &
+```
+安装 denyhosts 预防暴力破解 ssh 密码：
+```bash
+sudo apt-get install denyhosts
+```
+
+## 参考文档
+1. [Securing Public Shadowsocks](https://github.com/shadowsocks/shadowsocks/wiki/Securing-Public-Shadowsocks-Server)
