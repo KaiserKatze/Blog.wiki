@@ -81,6 +81,12 @@ sudo service shadowsocks-libev start
 systemctl status shadowsocks-libev
 ```
 
+## 重要文件
+<table>
+<tr><th>配置文件</th><td><code>/etc/shadowsocks-libev/config.json</code></td></tr>
+<tr><th>日志文件</th><td><code>/var/log/syslog</code></td></tr>
+</table>
+
 ## 透明代理
 即在路由器运行 shadowsocks-libev，对经过路由的所有流量进行鉴别
 ```bash
