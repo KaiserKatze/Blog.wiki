@@ -1,39 +1,54 @@
 # 使用 Let's Encrypt 证书
-### 在 Nginx 上安装 LetsEncrypt 证书
+
+## 安装 certbot
+
 > 参考 [Nginx on Debian 9 (stretch)](https://certbot.eff.org/#debianstretch-nginx)
-#### 安装 certbot
+
 ```bash
 sudo apt install certbot
 ```
-#### 安装证书
+
+## 在 Nginx 上安装 LetsEncrypt 证书
+
 目前 Nginx 不支持自动安装（证书），所以你需要在生成证书后在 Nginx 配置文件中手动添加证书。
 
 接下来有三种方式可以生产证书。
+
 第一种方法要求首先使用 `sudo nginx -s stop` 关闭正在运行的 Nginx 服务以释放 certbot 需要的 443 端口，
 但你可以与 certbot 以交互方式确定 HTTPS 证书的相关设置：
+
 ```bash
 sudo certbot certonly
 ```
+
 第二种方法也要求关闭 Nginx 服务，但你必须一开始在 certbot 命令中输入所有选项：
+
 ```bash
 sudo certbot certonly --standalone -d example.com -d www.example.com
 ```
+
 第三种方法则不要求关闭 Nginx 服务，但同样也要求你必须一开始在 certbot 命令中输入所有选项：
+
 ```bash
 sudo certbot certonly --webroot -w /var/www/example -d example.com -d www.example.com -w /var/www/thing -d thing.is -d m.thing.is
 ```
-这里我们采用第二种方法，先关闭 Nginx 服务再运行 certbot 即可。
+
+这里我们采用第二种方法，先关闭 Nginx 服务
+
 ```bash
 sudo service nginx stop
 # 或者
 sudo nginx -s quit
 ```
 
+再运行 certbot 即可。
+
 一旦运行 certbot，它会向证书颁发机构的服务器发出测试申请。
 收到申请后，服务器会向本机发送数据包、进行各种测试。
 一旦测试成功，certbot 会提示你获得的 HTTPS 证书在什么地方。
 
 以下是获取 HTTPS 证书的成功输出样本：
+
 ```
 $ sudo certbot certonly --standalone -d example.com
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
@@ -57,7 +72,8 @@ IMPORTANT NOTES:
    Donating to EFF:                     https://eff.org/donate-le
 ```
 
-#### 常见问题
+## 常见问题
+
 使用 Certbot 获取 HTTPS 证书时，本地 Certbot 客户端会进行各项测试，因此会绑定特定端口（HTTP 对应的 80 端口、HTTPS 对应的 443 端口）。
 为使 Certbot 测试成功，你需要开启防护墙，允许数据包经由指定端口出入；
 使用某些方法获取 HTTPS 证书时，可能还要保证指定端口处于空闲状态，使得 Certbot 能够成功进行绑定。
@@ -67,13 +83,27 @@ IMPORTANT NOTES:
 由于在实际互联网中，DNS 缓冲非常厚重，刷新 DNS 记录耗时很久。
 因此使用 Certbot 获取 HTTPS 证书，应当在更新好 DNS 记录以后。
 
-#### 查看日志
+## 支持新域名
+假如有一天你希望更新 HTTPS 证书，以支持新的域名（比如 `newsubdomain.example.com`）；
+只需要先关闭 Nginx 服务，再执行以下命令即可：
+
+```bash
+# 注意每个域名前都必须要由 -d 引导！
+# 扩展时，要列出所有域名（包括老域名和新域名），
+# 没有被列出的老域名会被 certbot 从证书中删除！
+sudo certbot certonly --standalone -d example.com -d www.example.com -d newsubdomain.example.com
+```
+
+## 查看日志
+
 Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`。
 
-#### 配置服务器
+## 配置服务器
+
 成功获取 HTTPS 证书后，你就可以在自己的服务器上提供 HTTPS 服务了。具体配置步骤参见【[0x0102 Nginx 服务器 - 配置 HTTPS 服务](https://github.com/donizyo/Blog/wiki/0x0102-Nginx-%E6%9C%8D%E5%8A%A1%E5%99%A8/_edit#%E9%85%8D%E7%BD%AE-https-%E6%9C%8D%E5%8A%A1)】！
 
-#### 手动更新
+## 手动更新
+
 运行 `sudo certbot renew` 进行手动更新，输出结果应该为：
 ```
 $ sudo certbot renew
@@ -101,6 +131,7 @@ Congratulations, all renewals succeeded. The following certs have been renewed:
 ```
 
 如果出现以下问题，
+
 ```
 $ sudo certbot renew --dry-run
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
@@ -136,7 +167,7 @@ All renewal attempts failed. The following certs could not be renewed:
 
 终止 `nginx` 等占用端口的进程，重新运行一次 `sudo certbot renew` 指令。
 
-#### 自动更新
+## 自动更新
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
 
 以下是空运行（dry-run）成功输出样本：
@@ -186,7 +217,7 @@ systemctl list-timers | grep 'certbot.service'
 Thu 2019-04-16 08:29:42 CST  7h left  Wed 2019-04-15 20:53:45 CST  3h 55min ago certbot.timer                certbot.service
 ```
 
-##### 参考资料
+### 参考资料
 1. [User Guide — Certbot 0.26.0.dev0 documentation - Automated Renewals](https://certbot.eff.org/docs/using.html#automated-renewals)
 
 以添加 systemd 任务为例，
@@ -226,7 +257,8 @@ systemctl enable certbot.timer
 systemctl list-timers certbot.timer
 ```
 
-### 配置文件 `example.com.conf`
+## 配置文件 `example.com.conf`
+
 certbot 会自动生成一个配置文件，其内容大致如下：
 ```certbot-conf
 version = 0.10.2
@@ -249,7 +281,9 @@ account = abcdefg1234567
 | Apache | apache          | apache      |
 
 # 自签发证书
-### 制作 CA 证书
+
+## 制作 CA 证书
+
 ```bash
 # 制作 CA 私匙
 openssl genrsa -des3 -out ca.key 2048
@@ -258,7 +292,9 @@ openssl rsa -in ca.key -out ca_decrypted.key
 # 制作 CA 的证书：
 openssl req -new -x509 -days 365 -key ca.key -out ca.crt
 ```
-### 制作网站证书，并用 CA 签名认证
+
+## 制作网站证书，并用 CA 签名认证
+
 ```bash
 # 制作网站私匙
 openssl genrsa -des3 -out example.com.pem 2048
@@ -273,17 +309,21 @@ openssl req -new -key example.com.pem -out example.com.csr
 # 其中 policy 选项允许签名 CA 和 网站证书有不同的国家、地名等信息，days 选项是签名时限。
 openssl ca -policy policy_anything -days 3650 -cert ca.crt -keyfile ca.key -in example.com.csr -out example.com.crt
 ```
+
 如果在执行签名命令时，出现 `unable to open '../CA/index.txt'` 的错误，
 可以通过修改 '../tls/openssl.cnf' 中 `dir = ./CA`，然后：
+
 ```bash
 mkdir -p CA/newcerts
 touch CA/index.txt
 touch CA/serial
 echo "01" > CA/serial
 ```
+
 再重新执行签名命令。
 
 最后，把 ca.crt 的内容粘贴到 example.com.crt 后面，这是因为某些浏览器不支持：
+
 ```bash
 cp example.com.crt example.com.crt.bak
 cat ca.crt >> example.com.crt
