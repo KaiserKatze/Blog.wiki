@@ -94,6 +94,48 @@ IMPORTANT NOTES:
 sudo certbot certonly --standalone -d example.com -d www.example.com -d newsubdomain.example.com
 ```
 
+以下是运行成功输出样本：
+
+```
+$ sudo certbot certonly --standalone -d example.com -d www.example.com -d newsubdomain.example.com
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+-------------------------------------------------------------------------------
+You have an existing certificate that contains a portion of the domains you
+requested (ref: /etc/letsencrypt/renewal/example.com.conf)
+
+It contains these names: example.com
+
+You requested these names for the new certificate: example.com, www.example.com,
+newsubdomain.example.com.
+
+Do you want to expand and replace this existing certificate with the new
+certificate?
+-------------------------------------------------------------------------------
+(E)xpand/(C)ancel: E
+Renewing an existing certificate
+Performing the following challenges:
+tls-sni-01 challenge for example.com
+http-01 challenge for www.example.com
+http-01 challenge for newsubdomain.example.com
+Waiting for verification...
+Cleaning up challenges
+Generating key (2048 bits): /etc/letsencrypt/keys/0004_key-certbot.pem
+Creating CSR: /etc/letsencrypt/csr/0004_csr-certbot.pem
+
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at
+   /etc/letsencrypt/live/example.com/fullchain.pem. Your cert will
+   expire on {YYYY-MM-DD}. To obtain a new or tweaked version of this
+   certificate in the future, simply run certbot again. To
+   non-interactively renew *all* of your certificates, run "certbot
+   renew"
+ - If you like Certbot, please consider supporting our work by:
+
+   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+   Donating to EFF:                    https://eff.org/donate-le
+```
+
 ## 查看日志
 
 Certbot 默认会将日志文件生成为 `/var/log/letsencrypt/letsencrypt.log`。
@@ -168,6 +210,7 @@ All renewal attempts failed. The following certs could not be renewed:
 终止 `nginx` 等占用端口的进程，重新运行一次 `sudo certbot renew` 指令。
 
 ## 自动更新
+
 在配置自动更新之前，首先应该运行 `sudo certbot renew --dry-run` 查看是否有任何错误。
 
 以下是空运行（dry-run）成功输出样本：
