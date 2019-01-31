@@ -5,3 +5,13 @@
 ```vi
 :%!xxd
 ```
+
+# 查看/修改文件格式
+```vi
+# 查看文件格式
+:set ff
+# 修改文件格式为DOS（Windows）
+:set ff=dos
+# 修改文件格式为UNIX（LINUX）
+:set ff=unix
+```
