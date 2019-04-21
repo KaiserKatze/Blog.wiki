@@ -8,6 +8,10 @@
 :set shiftwidth=2
 ```
 
+## 参考文档
+
+1. [Vim代码缩进设置](http://linux-wiki.cn/wiki/zh-hans/Vim%E4%BB%A3%E7%A0%81%E7%BC%A9%E8%BF%9B%E8%AE%BE%E7%BD%AE)
+
 # 十六进制阅读模式
 
 打开文件以后，输入以下指令即可：
@@ -25,3 +29,7 @@
 # 修改文件格式为UNIX（LINUX）
 :set ff=unix
 ```
+
+# 参考文档
+
+1. [vim tips and tricks](https://www.cs.oberlin.edu/~kuperman/help/vim/home.html)
