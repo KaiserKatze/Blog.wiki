@@ -1,3 +1,11 @@
+# 缩进
+
+```vi
+:set autoindent
+:set tabstop=2
+:set expandtab
+```
+
 # 十六进制阅读模式
 
 打开文件以后，输入以下指令即可：
