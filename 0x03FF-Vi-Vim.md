@@ -4,6 +4,7 @@
 :set autoindent
 :set tabstop=2
 :set expandtab
+:set softtabstop=2
 ```
 
 # 十六进制阅读模式
