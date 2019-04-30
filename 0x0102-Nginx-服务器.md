@@ -238,6 +238,7 @@ resolver                8.8.8.8 80.80.80.80 ipv6=off;
 
 ##### 参考文档
 1. [Mozilla SSL Configuration Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/?server=nginx-1.10.3&openssl=1.0.1f&hsts=yes&profile=modern)
+2. [NGINX as a WebSocket](https:// www.nginx.com/blog/websocket-nginx/)
 
 ### 参考文档
 1. [NGINX systemd service file](https://www.nginx.com/resources/wiki/start/topics/examples/systemd/)
