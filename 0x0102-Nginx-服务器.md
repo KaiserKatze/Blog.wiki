@@ -1,10 +1,14 @@
-### 概述
+# 概述
 运行 nginx 后，你可以通过 `ps -ef | grep nginx` 观察到一个主进程（master process）和多个工作进程（worker process）。
 
 主进程负责读取配置文件，以及维护工作进程。
 
 工作进程则负责真正的请求处理。工作进程数可以在配置文件中定义，也可以根据 CPU 核数目自动调节。
-### 安装
+
+## 参考文档
+1. [nginx documentation](https://nginx.org/en/docs/)
+
+# 安装
 ```bash
 apt install nginx-full
 ```
@@ -15,13 +19,9 @@ which nginx
 nginx -V
 ```
 
-##### 参考资料
-1. [Getting Started | NGINX](https://www.nginx.com/resources/wiki/start/)
-2. [Pitfalls and Common Mistakes | NGINX](https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)
-3. [Nginx/DirectoryStructure - Debian Wiki](https://wiki.debian.org/Nginx/DirectoryStructure)
+# 常用命令
 
-### 常用命令
-启动 nginx 服务：
+## 启动 nginx 服务
 ```bash
 service nginx start
 ```
@@ -31,7 +31,7 @@ service nginx start
 nginx -g daemon on; master_process on;
 ```
 
-关闭 nginx 服务：
+## 关闭 nginx 服务
 ```bash
 service nginx stop
 ```
@@ -56,7 +56,7 @@ nginx -s quit
 kill -KILL $( cat /run/nginx.pid )
 ```
 
-检测 nginx 配置文件：
+## 检测 nginx 配置文件
 ```bash
 nginx -t
 
@@ -64,28 +64,32 @@ nginx -t
 nginx -tq
 ```
 
-重载 nginx 配置文件：
+## 重载 nginx 配置文件
 ```bash
 nginx -s reload
 ```
 
-重开 nginx 日志文件：
+## 重开 nginx 日志文件
 ```bash
 nginx -s reopen
 ```
 
-检查 nginx 运行状态：
+## 检查 nginx 运行状态
 ```bash
 systemctl status nginx.service
 ```
 
-检查 nginx 端口占用状况：
+## 检查 nginx 端口占用状况
 ```bash
 netstat -lnp | grep 'nginx'
 ```
 
-### 配置文件
->Debian上默认位于 `/etc/nginx/nginx.conf`；其他系统上可能位于 `/usr/local/nginx/conf` 或 `/usr/local/etc/nginx`
+## 参考文档
+1. [NGINX systemd service file](https://www.nginx.com/resources/wiki/start/topics/examples/systemd/)
+
+# 配置文件
+>Debian上默认位于 `/etc/nginx/nginx.conf`；
+>其他系统上可能位于 `/usr/local/nginx/conf` 或 `/usr/local/etc/nginx`
 
 通过使用 `apt` 安装的 Nginx 通常带有一些预先设定的文件，例如 `/etc/nginx/sites-enabled/default`, `/etc/nginx/sites-available/default` 等；其中前者是后者的[软链接](https://en.wikipedia.org/wiki/Symbolic_link)（Soft link，也称 Symbolic link；与之相对的，还有 [硬链接/Hard link](https://en.wikipedia.org/wiki/Hard_link)），两者共同实现了对 HTTP 服务器的表述。
 
@@ -96,13 +100,10 @@ netstat -lnp | grep 'nginx'
 ```bash
 # 创建指定文件的软链接
 ln -s /path/to/file /path/to/symlink
-
 # 创建或更新指定文件的软链接
 ln -sf /path/to/file /path/to/symlink
+# @see [How to symlink a file in Linux?](https://stackoverflow.com/questions/1951742/how-to-symlink-a-file-in-linux)
 ```
-
-##### 参考资料
-1. [How to symlink a file in Linux?](https://stackoverflow.com/questions/1951742/how-to-symlink-a-file-in-linux)
 
 nginx 是由**模块**（module）构成的。
 
@@ -145,7 +146,15 @@ server {
 ```
 具有相同的效果。
 
-### 把 HTTP 请求重定向至 HTTPS 服务（强制使用 443 端口）
+### 参考文档
+1. [Understanding the Nginx Configuration File Structure and Configuration Contexts](https://www.digitalocean.com/community/tutorials/understanding-the-nginx-configuration-file-structure-and-configuration-contexts)
+
+## 路径（location）
+
+### 参考文档
+1. [Understanding Nginx Server and Location Block Selection Algorithms](https://www.digitalocean.com/community/tutorials/understanding-nginx-server-and-location-block-selection-algorithms)
+
+## 把 HTTP 请求重定向至 HTTPS 服务（强制使用 443 端口）
 ```nginx
 server {
     listen         80 default_server;
@@ -155,29 +164,18 @@ server {
 }
 ```
 
-### nginx 代理服务器
+## nginx 反向代理
 nginx 的一个常见用途就是将它作为一个代理服务器（把自己接收的请求转发给被代理的后端服务器，从后端获取响应，再将回复转发回客户端/浏览器）。
 以下面配置脚本为例：
 ```nginx
 server {
-    listen         80;
-    server_name    example.com;
-
-    # 使用 301 永久跳转至 HTTPS 服务器。
-    return 301 https://$host:443$request_uri;
-}
-
-server {
     listen         443 default_server ssl http2;
     server_name    example.com;
 
-    # HTTP 严格传输安全（HSTS）
-    add_header     Strict-Transport-Security max-age=2592000;
+    add_header     Strict-Transport-Security max-age=2592000; # HTTP 严格传输安全（HSTS）
 
     root           /var/www;
-
     include        https.conf;
-
     index          index.html index.htm;
 
     location / {
@@ -192,23 +190,14 @@ server {
         uwsgi_param      UWSGI_SCRIPT myDjangoApp;
         proxy_pass       http://127.0.0.1:8000;
     }
-
-    location ~ \.(js|css|png|jpg|jpeg|gif|pdf|txt)$ {
-        # 访问资源文件必须填写正确的 Referer 请求头，否则拒绝访问
-        # 防止盗链
-        valid_referers   example.com *.example.com;
-        if ($invalid_referer) {
-            return 403;
-        }
-    }
 }
 ```
-也就是说，当请求 URI 是 `/` 时，nginx 会把请求转交给后端侦听 `8000` 端口的服务器。
+可以看出，当请求 URI 是 `/` 时，nginx 会把请求转交给后端（127.0.0.1）侦听 `8000` 端口的服务器。
 
-### 配置 HTTPS 服务
-如果你还没有 HTTPS 证书，请参考【[0x01F0 获取 HTTPS 证书](https://github.com/donizyo/Blog/wiki/0x01F0-%E8%8E%B7%E5%8F%96-HTTPS-%E8%AF%81%E4%B9%A6)】！
+## 配置 HTTPS 服务
+如果你还没有 HTTPS 证书，请参考【[0x01F0 获取 HTTPS 证书](https://github.com/donizyo/donizyo.github.io/wiki/0x01F0-%E8%8E%B7%E5%8F%96-HTTPS-%E8%AF%81%E4%B9%A6)】！
 
-假设你按【0x01F0 获取 HTTPS 证书】这一章所教授的方法，已经申请到了 example.com 专属的 HTTPS 证书；那么接下来这份配置文件（暂且称之为 `https.conf`）可以将你的 HTTPS 证书导入到 nginx 中：
+假设你按【[0x01F0 获取 HTTPS 证书](https://github.com/donizyo/donizyo.github.io/wiki/0x01F0-%E8%8E%B7%E5%8F%96-HTTPS-%E8%AF%81%E4%B9%A6)】这一章所教授的方法，已经申请到了 example.com 专属的 HTTPS 证书；那么接下来这份配置文件（暂且称之为 `https.conf`）可以将你的 HTTPS 证书**导入**到 nginx 中：
 ```nginx
 # Context: server
 
@@ -236,12 +225,11 @@ ssl_stapling_verify     on;
 resolver                8.8.8.8 80.80.80.80 ipv6=off;
 ```
 
-##### 参考文档
-1. [Mozilla SSL Configuration Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/?server=nginx-1.10.3&openssl=1.0.1f&hsts=yes&profile=modern)
-2. [NGINX as a WebSocket](https:// www.nginx.com/blog/websocket-nginx/)
-
 ### 参考文档
-1. [NGINX systemd service file](https://www.nginx.com/resources/wiki/start/topics/examples/systemd/)
-2. [nginx documentation](https://nginx.org/en/docs/)
-3. [Understanding Nginx Server and Location Block Selection Algorithms](https://www.digitalocean.com/community/tutorials/understanding-nginx-server-and-location-block-selection-algorithms)
-4. [Understanding the Nginx Configuration File Structure and Configuration Contexts](https://www.digitalocean.com/community/tutorials/understanding-the-nginx-configuration-file-structure-and-configuration-contexts)
+1. [Mozilla SSL Configuration Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/?server=nginx-1.10.3&openssl=1.0.1f&hsts=yes&profile=modern)
+2. [NGINX as a WebSocket](https://www.nginx.com/blog/websocket-nginx/)
+
+# 参考文档
+1. [Getting Started | NGINX](https://www.nginx.com/resources/wiki/start/)
+2. [Pitfalls and Common Mistakes | NGINX](https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)
+3. [Nginx/DirectoryStructure - Debian Wiki](https://wiki.debian.org/Nginx/DirectoryStructure)
