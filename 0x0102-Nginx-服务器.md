@@ -229,6 +229,16 @@ resolver                8.8.8.8 80.80.80.80 ipv6=off;
 1. [Mozilla SSL Configuration Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/?server=nginx-1.10.3&openssl=1.0.1f&hsts=yes&profile=modern)
 2. [NGINX as a WebSocket](https://www.nginx.com/blog/websocket-nginx/)
 
+## 配置 RTMP 服务
+
+要想搭建 RTMP 服务，实现流媒体直播，就必须要求自行编译 Nginx 源代码，而不能使用包管理工具提供的 Nginx 安装包。
+另外，你还需要自行编译 [RTMP 插件](https://github.com/arut/nginx-rtmp-module)。
+
+### 参考文档
+1. [使用 nginx 和 rtmp 插件搭建视频直播和点播服务器 - DoubleLi - 博客园](https://www.cnblogs.com/lidabo/p/6934700.html)
+2. [利用nginx搭建RTMP视频点播、直播、HLS服务器 - cn三少 - 博客园](https://www.cnblogs.com/cnsanshao/p/6370938.html)
+3. [All Versions - How to set up your own private RTMP server using nginx | Page 37 | Open Broadcaster Software](https://obsproject.com/forum/threads/how-to-set-up-your-own-private-rtmp-server-using-nginx.12891/page-37#post-393469)
+
 # 参考文档
 1. [Getting Started | NGINX](https://www.nginx.com/resources/wiki/start/)
 2. [Pitfalls and Common Mistakes | NGINX](https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)
