@@ -30,6 +30,7 @@ cd nginx-X.XX.X/
 ./configure --with-pcre=<pcre-path>
 ```
 
+## 检查安装结果
 安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
 ```bash
 which nginx
