@@ -16,7 +16,16 @@ apt install nginx-full
 ```
 
 ## 通过编译源代码安装
-首先你需要下载 Nginx 源代码。
+首先你需要下载 Nginx 源代码。如下图，你需要点击红色方框内的链接进行下载。
+![Nginx 源代码下载界面](https://user-images.githubusercontent.com/2248674/57230470-fe6da480-704a-11e9-9812-c7833726fa99.png)
+
+下载好源代码压缩包以后，解压压缩包。
+```bash
+tar -xvf nginx-X.XX.X.tar.gz
+cd nginx-X.XX.X/
+```
+
+运行自动配置程序：
 ```bash
 ./configure --with-pcre=<pcre-path>
 ```
