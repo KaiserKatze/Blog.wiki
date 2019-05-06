@@ -9,8 +9,16 @@
 1. [nginx documentation](https://nginx.org/en/docs/)
 
 # 安装
+
+## 通过包管理工具安装
 ```bash
 apt install nginx-full
+```
+
+## 通过编译源代码安装
+首先你需要下载 Nginx 源代码。
+```bash
+./configure --with-pcre=<pcre-path>
 ```
 
 安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
