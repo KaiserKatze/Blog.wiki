@@ -31,8 +31,16 @@ tar -xvf nginx-X.XX.X.tar.gz
 cd nginx-X.XX.X/
 ```
 
+### 编译安装 openssl
+
+如果你需要 Nginx 的 ssl 模块，那么你就必须下载 openssl 源代码并编译安装。
+在 [openssl 官网](https://www.openssl.org/) 可以找到下载链接：
+
+![OpenSSL 官网](https://user-images.githubusercontent.com/2248674/57233122-a174ed00-7050-11e9-9cfd-4904851fbc67.png)
+
 ### 编译安装 pcre
-如果你需要 Nginx 的 rewrite 模块，那么你就必须首先下载 pcre 源代码并编译安装。在 [pcre 官网](https://www.pcre.org/)可以找到下载链接：
+如果你需要 Nginx 的 rewrite 模块，那么你就必须首先下载 pcre 源代码并编译安装。
+在 [pcre 官网](https://www.pcre.org/)可以找到下载链接：
 
 ![pcre 官网](https://user-images.githubusercontent.com/2248674/57231059-53f68100-704c-11e9-875c-b40ce65b02c0.png)
 
