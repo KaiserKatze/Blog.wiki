@@ -40,6 +40,9 @@ cd nginx-X.XX.X/
 ```
 其中，`<pcre-path>` 是 `/usr/local/lib`。
 
+### 参考文档
+1. [源码编译nginx - 个人文章 - SegmentFault 思否](https://segmentfault.com/a/1190000014783064#articleHeader1)
+
 ## 检查安装结果
 安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
 ```bash
