@@ -52,6 +52,8 @@ cd nginx-X.XX.X/
 解压 pcre 源代码压缩包后，进入目录运行 `./configure` 再运行 `make && sudo make install`。
 默认 pcre 安装目录为 `/usr/local/lib`。
 
+### 编译安装 zlib
+
 ### 运行自动配置程序
 ```bash
 ./configure --with-pcre=<pcre-path>
