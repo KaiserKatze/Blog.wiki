@@ -54,6 +54,8 @@ cd nginx-X.XX.X/
 
 ### 编译安装 zlib
 
+![zlib 官网](https://user-images.githubusercontent.com/2248674/57241227-1b15d680-7063-11e9-8bbb-c0ab945f5a27.png)
+
 ### 运行自动配置程序
 ```bash
 ./configure --with-pcre=<pcre-path>
