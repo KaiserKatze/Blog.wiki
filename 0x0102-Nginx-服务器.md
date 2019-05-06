@@ -28,8 +28,9 @@ cd nginx-X.XX.X/
 ```
 
 ### 运行自动配置程序
->如果你需要 Nginx 的 rewrite 模块，那么你就必须首先下载 pcre 源代码并编译安装。在 [pcre 官网](https://www.pcre.org/)可以找到下载链接。
+>如果你需要 Nginx 的 rewrite 模块，那么你就必须首先下载 pcre 源代码并编译安装。在 [pcre 官网](https://www.pcre.org/)可以找到下载链接：
 >![pcre 官网](https://user-images.githubusercontent.com/2248674/57231059-53f68100-704c-11e9-875c-b40ce65b02c0.png)
+>这里我们选择通过 FTP 下载所需源代码：
 >![pcre FTP](https://user-images.githubusercontent.com/2248674/57231170-9a4be000-704c-11e9-8d56-a9246d3c664d.PNG)
 >选择最新的 pcre 发行版下载即可。
 >解压 pcre 源代码压缩包后，进入目录运行 `./configure` 再运行 `make && sudo make install`。
