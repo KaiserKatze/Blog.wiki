@@ -16,6 +16,8 @@ apt install nginx-full
 ```
 
 ## 通过编译源代码安装
+
+### 下载源代码
 首先你需要下载 Nginx 源代码。如下图，你需要点击红色方框内的链接进行下载。
 ![Nginx 源代码下载界面](https://user-images.githubusercontent.com/2248674/57230470-fe6da480-704a-11e9-9812-c7833726fa99.png)
 
@@ -25,10 +27,18 @@ tar -xvf nginx-X.XX.X.tar.gz
 cd nginx-X.XX.X/
 ```
 
-运行自动配置程序：
+### 运行自动配置程序
+>如果你需要 Nginx 的 rewrite 模块，那么你就必须首先下载 pcre 源代码并编译安装。在 [pcre 官网](https://www.pcre.org/)可以找到下载链接。
+>![pcre 官网](https://user-images.githubusercontent.com/2248674/57231059-53f68100-704c-11e9-875c-b40ce65b02c0.png)
+>![pcre FTP](https://user-images.githubusercontent.com/2248674/57231170-9a4be000-704c-11e9-8d56-a9246d3c664d.PNG)
+>选择最新的 pcre 发行版下载即可。
+>解压 pcre 源代码压缩包后，进入目录运行 `./configure` 再运行 `make && sudo make install`。
+>默认 pcre 安装目录为 `/usr/local/lib`。
+
 ```bash
 ./configure --with-pcre=<pcre-path>
 ```
+其中，`<pcre-path>` 是 `/usr/local/lib`。
 
 ## 检查安装结果
 安装完成后，可以使用以下命令测试 Nginx 是否安装成功：
