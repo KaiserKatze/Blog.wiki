@@ -62,6 +62,49 @@ cd nginx-X.XX.X/
 ```
 其中，`<pcre-path>` 是 `/usr/local/lib`。
 
+### 综述
+```bash
+mkdir -p ~/App/nginx
+cd ~/App/nginx
+
+# OpenSSL
+curl -sLRO https://www.openssl.org/source/openssl-1.1.1b.tar.gz
+tar -xf openssl-1.1.1b.tar.gz
+cd openssl-1.1.1b
+./config --prefix=/usr/local/openssl  --openssldir=/usr/local/openssl/conf
+make && sudo make install
+cd ..
+
+# pcre
+curl -sLRO https://ftp.pcre.org/pub/pcre/pcre-8.43.tar.gz
+tar -xf pcre-8.43.tar.gz
+cd pcre-8.43
+./configure --prefix=/usr/local/pcre/
+make && sudo make install
+cd ..
+
+# zlib
+curl -sLRO http://www.zlib.net/zlib-1.2.11.tar.gz
+tar -xf zlib-1.2.11.tar.gz
+cd zlib-1.2.11
+./configure --prefix=/usr/local/zlib
+make && sudo make install
+cd ..
+
+# Nginx
+curl -sLRO http://nginx.org/download/nginx-1.16.0.tar.gz
+tar -xf nginx-1.16.0.tar.gz
+cd nginx-1.16.0
+./configure --user=www-data --group=www-data \
+    --prefix=/usr/local/nginx \
+    --with-http_ssl_module \
+    --with-openssl=~/App/nginx/openssl-1.1.1b \
+    --with-pcre=~/App/nginx/pcre-8.43 \
+    --with-zlib=~/App/nginx/zlib-1.2.11 \
+    --with-http_stub_status_module --with-threads
+make && sudo make install
+```
+
 ### 参考文档
 1. [源码编译nginx - 个人文章 - SegmentFault 思否](https://segmentfault.com/a/1190000014783064#articleHeader1)
 
