@@ -1,3 +1,10 @@
+# 配置文件
+
+<table>
+<tr><td>全局配置文件</td><td>/usr/share/vim/vimrc</td></tr>
+<tr><td>用户配置文件</td><td>~/.vimrc</td></tr>
+</table>
+
 # 缩进
 
 ```vi
