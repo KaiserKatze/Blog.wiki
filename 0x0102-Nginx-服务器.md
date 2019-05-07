@@ -91,6 +91,9 @@ cd zlib-1.2.11
 make && sudo make install
 cd ..
 
+# Nginx module - rtmp
+git clone https://github.com/arut/nginx-rtmp-module
+
 # Nginx
 curl -sLRO http://nginx.org/download/nginx-1.16.0.tar.gz
 tar -xf nginx-1.16.0.tar.gz
@@ -101,6 +104,7 @@ cd nginx-1.16.0
     --with-openssl=~/App/nginx/openssl-1.1.1b \
     --with-pcre=~/App/nginx/pcre-8.43 \
     --with-zlib=~/App/nginx/zlib-1.2.11 \
+    --add-module=~/App/nginx/nginx-rtmp-module \
     --with-http_stub_status_module --with-threads
 make && sudo make install
 ```
