@@ -99,10 +99,10 @@ git clone https://github.com/arut/nginx-rtmp-module
 ./configure --user=www-data --group=www-data \
     --prefix=/usr/local/nginx \
     --with-http_ssl_module \
-    --with-openssl=~/App/nginx/openssl-1.1.1b \
-    --with-pcre=~/App/nginx/pcre-8.43 \
-    --with-zlib=~/App/nginx/zlib-1.2.11 \
-    --add-module=./nginx-rtmp-module \
+    --with-openssl=/home/xxxxxxxxxxxxx/App/nginx/openssl-1.1.1b \
+    --with-pcre=/home/xxxxxxxxxxxxx/App/nginx/pcre-8.43 \
+    --with-zlib=/home/xxxxxxxxxxxxx/App/nginx/zlib-1.2.11 \
+    --add-module=/home/xxxxxxxxxxxxx/App/nginx/nginx-1.16.0/nginx-rtmp-module \
     --with-http_stub_status_module --with-threads
 make && sudo make install
 ```
