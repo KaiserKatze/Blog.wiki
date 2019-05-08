@@ -252,6 +252,17 @@ server {
 ### 参考文档
 1. [Understanding Nginx Server and Location Block Selection Algorithms](https://www.digitalocean.com/community/tutorials/understanding-nginx-server-and-location-block-selection-algorithms)
 
+## 拒绝 IP 直接访问
+```nginx
+server {
+    server_name    _;
+    location / {
+        return 444;
+    }
+}
+```
+这样一来，凡是浏览器没有给明域名信息的，其连接请求都会被直接[**丢弃**](https://httpstatuses.com/444)。
+
 ## 把 HTTP 请求重定向至 HTTPS 服务（强制使用 443 端口）
 ```nginx
 server {
