@@ -255,10 +255,11 @@ server {
 ## 拒绝 IP 直接访问
 ```nginx
 server {
-    server_name    _;
-    location / {
-        return 444;
-    }
+    listen 80;
+    listen 443 ssl;
+
+    server_name    "";
+    return 444;
 }
 ```
 这样一来，凡是浏览器没有给明域名信息的，其连接请求都会被直接[**丢弃**](https://httpstatuses.com/444)。
