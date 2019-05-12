@@ -1,8 +1,17 @@
-# Python
-
 >python 是一门动态类型解释型编程语言。
 
-## AST
+# 安装
+
+```bash
+wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
+tar -xf Python-3.7.3.tar.xz
+cd Python-3.7.3
+
+./configure --enable-optimizations
+make
+```
+
+# AST
 
 ```AST
 # https://docs.python.org/3/reference/expressions.html
