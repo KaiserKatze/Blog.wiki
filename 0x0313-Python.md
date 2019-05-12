@@ -7,7 +7,7 @@ wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
 
-./configure --enable-optimizations
+./configure --enable-optimizations --with-lto --with-ssl
 make
 ```
 
