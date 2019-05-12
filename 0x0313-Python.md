@@ -15,7 +15,6 @@ wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
 
-sudo apt-get install openssl
 ./configure --enable-optimizations --with-lto --with-openssl=/home/xxxxxxxxxxxxx/App/python/openssl-1.1.1b
 make && sudo make install
 ```
