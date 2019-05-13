@@ -28,6 +28,7 @@ tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
 
 # OpenSSL
+# @see: https://www.openssl.org/source/
 curl -sLRO https://www.openssl.org/source/openssl-1.1.1b.tar.gz
 tar -xf openssl-1.1.1b.tar.gz
 cd openssl-1.1.1b
@@ -37,6 +38,7 @@ make && sudo make install
 cd ..
 
 # SQLite
+# @see: https://www.sqlite.org/download.html
 curl -sLRO https://www.sqlite.org/2019/sqlite-autoconf-3280000.tar.gz
 tar -xf sqlite-autoconf-3280000.tar.gz
 cd sqlite-autoconf-3280000
