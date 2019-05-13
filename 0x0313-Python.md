@@ -23,6 +23,7 @@ mkdir -p /home/donizyo/App/python
 cd /home/donizyo/App/python
 
 # Download Python source code
+# @see: https://www.python.org/downloads/source/
 curl -sLRO https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
