@@ -28,10 +28,10 @@ cd ..
     --enable-ipv6 \
     --enable-profiling \
     --with-lto \
-    --with-ssl-default-suites=openssl \
-    --with-openssl=/home/xxxxxxxxxxxxx/App/python/openssl-1.1.1b
+    --with-ssl-default-suites=python \
+    --with-openssl=/home/donizyo/App/python/openssl-1.1.1b
 
-make && sudo make install
+make && make test && sudo make install
 ```
 
 # AST
