@@ -48,7 +48,7 @@ make && sudo make install
 cd ..
 
 export LDFLAGS="-Wl,-rpath=/usr/local/openssl/lib"
-export CPPFLAGS="-I/usr/local/openssl/include/openssl -I/usr/local/sqlite/include"
+export CPPFLAGS="-I/usr/local/include -I/usr/local/openssl/include/openssl -I/usr/local/sqlite/include"
 ./configure --enable-optimizations \
     --enable-ipv6 \
     --enable-profiling \
