@@ -48,7 +48,7 @@ make && sudo make install
 cd ..
 
 export LDFLAGS="-Wl,-rpath=/usr/local/openssl/lib"
-export CPPFLAGS="-I/home/donizyo/App/python/Python-3.7.3/openssl-1.1.1b/include"
+export CPPFLAGS="-I/home/donizyo/App/python/Python-3.7.3/openssl-1.1.1b/include -I/home/donizyo/App/python/Python-3.7.3/sqlite-autoconf-3280000"
 ./configure --enable-optimizations \
     --enable-ipv6 \
     --enable-profiling \
