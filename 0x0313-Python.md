@@ -53,9 +53,7 @@ cd ..
     --enable-ipv6 \
     --enable-profiling \
     --enable-shared \
-    --with-lto \
-    --with-ssl-default-suites=python \
-    --with-openssl=/usr/local/openssl
+    --with-lto
 
 make && make test && sudo make install
 
