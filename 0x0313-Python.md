@@ -19,10 +19,10 @@ sudo apt remove -y --auto-remove python2.7 python3.5
 ### 通过手动编译安装
 
 ```bash
-mkdir -p ~/App/python
-cd ~/App/python
+mkdir -p /home/donizyo/App/python
+cd /home/donizyo/App/python
 
-# Python
+# Download Python source code
 curl -sLRO https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
@@ -30,9 +30,8 @@ cd Python-3.7.3
 # OpenSSL
 curl -sLRO https://www.openssl.org/source/openssl-1.1.1b.tar.gz
 tar -xf openssl-1.1.1b.tar.gz
-rm openssl-1.1.1b.tar.gz
 cd openssl-1.1.1b
-./config --prefix=/usr/local/openssl \
+./config shared --prefix=/usr/local/openssl \
     --openssldir=/usr/local/openssl/conf
 make && sudo make install
 cd ..
@@ -40,12 +39,13 @@ cd ..
 # SQLite
 curl -sLRO https://www.sqlite.org/2019/sqlite-autoconf-3280000.tar.gz
 tar -xf sqlite-autoconf-3280000.tar.gz
-rm sqlite-autoconf-3280000.tar.gz
 cd sqlite-autoconf-3280000
 ./configure --prefix=/usr/local/sqlite
 make && sudo make install
 cd ..
 
+export LDFLAGS="-Wl,-rpath=/usr/local/openssl/lib"
+export CPPFLAGS="-I/home/donizyo/App/python/Python-3.7.3/openssl-1.1.1b/include"
 ./configure --enable-optimizations \
     --enable-ipv6 \
     --enable-profiling \
