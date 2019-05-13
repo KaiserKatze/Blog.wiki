@@ -2,6 +2,10 @@
 
 # 安装
 
+## Linux
+
+### 通过手动编译安装
+
 ```bash
 mkdir -p ~/App/python
 cd ~/App/python
