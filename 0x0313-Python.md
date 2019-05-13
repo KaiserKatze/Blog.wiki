@@ -11,7 +11,7 @@ mkdir -p ~/App/python
 cd ~/App/python
 
 # Python
-wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
+curl -sLRO https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
 
@@ -19,7 +19,8 @@ cd Python-3.7.3
 curl -sLRO https://www.openssl.org/source/openssl-1.1.1b.tar.gz
 tar -xf openssl-1.1.1b.tar.gz
 cd openssl-1.1.1b
-./config --prefix=/usr/local/openssl  --openssldir=/usr/local/openssl/conf
+./config --prefix=/usr/local/openssl \
+    --openssldir=/usr/local/openssl/conf
 make && sudo make install
 cd ..
 
