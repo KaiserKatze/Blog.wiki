@@ -59,7 +59,7 @@ export CPPFLAGS="-I/usr/local/include -I/usr/local/openssl/include/openssl -I/us
     --enable-shared \
     --with-lto
 
-make && make test && sudo make install
+make && sudo make install
 
 # 测试
 python3 -V
