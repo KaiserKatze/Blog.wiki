@@ -4,6 +4,18 @@
 
 ## Linux
 
+### 清理预装的 Python
+
+在 Vultr VPS 上的 Debian 系统会预装 Python 2.7 和 Python 3.5，
+可以通过以下方法清理干净。
+
+```bash
+pip freeze | sudo xargs pip uninstall -y
+pip3 freeze | sudo xargs pip3 uninstall -y
+sudo apt remove -y python
+sudo apt remove -y --auto-remove python2.7 python3.5
+```
+
 ### 通过手动编译安装
 
 ```bash
