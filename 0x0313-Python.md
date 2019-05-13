@@ -55,7 +55,7 @@ cd ..
     --enable-shared \
     --with-lto \
     --with-ssl-default-suites=python \
-    --with-openssl=/home/donizyo/App/python/openssl-1.1.1b
+    --with-openssl=/usr/local/openssl
 
 make && make test && sudo make install
 
