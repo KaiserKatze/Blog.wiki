@@ -60,8 +60,9 @@ cd ..
 make && make test && sudo make install
 
 # 测试
-python -c "import ssl"
-python -c "import sqlite3"
+python3 -V
+python3 -c "import ssl"
+python3 -c "import sqlite3"
 ```
 
 # AST
