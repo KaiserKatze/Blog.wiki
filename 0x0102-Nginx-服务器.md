@@ -348,6 +348,10 @@ resolver                8.8.8.8 80.80.80.80 ipv6=off;
 1. [使用 nginx 和 rtmp 插件搭建视频直播和点播服务器 - DoubleLi - 博客园](https://www.cnblogs.com/lidabo/p/6934700.html)
 2. [利用nginx搭建RTMP视频点播、直播、HLS服务器 - cn三少 - 博客园](https://www.cnblogs.com/cnsanshao/p/6370938.html)
 3. [All Versions - How to set up your own private RTMP server using nginx | Page 37 | Open Broadcaster Software](https://obsproject.com/forum/threads/how-to-set-up-your-own-private-rtmp-server-using-nginx.12891/page-37#post-393469)
+4. [Real-Time Messaging Protocol (RTMP) specification | Adobe Developer Connection](https://www.adobe.com/devnet/rtmp.html)
+5. [RFC 2326 - Real Time Streaming Protocol (RTSP)](https://tools.ietf.org/html/rfc2326)
+6. [RTMP、RTSP、HTTP视频协议详解（附：直播流地址、播放软件）](http://www.hangge.com/blog/cache/detail_1325.html)
+7. [HLS/RTMP协议入门 · 萤石开放平台API文档](https://open.ys7.com/doc/zh/readme/hls_rtmp.html)
 
 # 参考文档
 1. [Getting Started | NGINX](https://www.nginx.com/resources/wiki/start/)
