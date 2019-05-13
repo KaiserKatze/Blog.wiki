@@ -27,6 +27,7 @@ cd ..
 ./configure --enable-optimizations \
     --enable-ipv6 \
     --enable-profiling \
+    --enable-shared \
     --with-lto \
     --with-ssl-default-suites=python \
     --with-openssl=/home/donizyo/App/python/openssl-1.1.1b
