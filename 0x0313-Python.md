@@ -22,13 +22,13 @@ sudo apt remove -y --auto-remove python2.7 python3.5
 mkdir -p /home/donizyo/App/python
 cd /home/donizyo/App/python
 
-# Download Python source code
+# 下载 Python 源代码
 # @see: https://www.python.org/downloads/source/
 curl -sLRO https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tar.xz
 tar -xf Python-3.7.3.tar.xz
 cd Python-3.7.3
 
-# OpenSSL
+# 安装 OpenSSL
 # @see: https://www.openssl.org/source/
 curl -sLRO https://www.openssl.org/source/openssl-1.1.1b.tar.gz
 tar -xf openssl-1.1.1b.tar.gz
@@ -38,7 +38,7 @@ cd openssl-1.1.1b
 make && sudo make install
 cd ..
 
-# SQLite
+# 安装 SQLite
 # @see: https://www.sqlite.org/download.html
 curl -sLRO https://www.sqlite.org/2019/sqlite-autoconf-3280000.tar.gz
 tar -xf sqlite-autoconf-3280000.tar.gz
@@ -58,6 +58,10 @@ cd ..
     --with-openssl=/home/donizyo/App/python/openssl-1.1.1b
 
 make && make test && sudo make install
+
+# 测试
+python -c "import ssl"
+python -c "import sqlite3"
 ```
 
 # AST
