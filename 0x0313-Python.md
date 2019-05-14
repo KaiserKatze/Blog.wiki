@@ -51,8 +51,6 @@ sudo apt-get update
 sudo apt-get install build-essential checkinstall -y
 sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev libnss3-dev  -y
 
-#export LDFLAGS="-Wl,-rpath=/usr/local/openssl/lib"
-#export CPPFLAGS="-I/usr/local/include -I/usr/local/openssl/include/openssl -I/usr/local/sqlite/include"
 ./configure --enable-optimizations \
     --enable-ipv6 \
     --enable-profiling \
@@ -65,6 +63,7 @@ make && sudo make install
 
 # @see: http://www.yecuizhen.com/archives/20/
 # @see: http://www.yanyaozhen.com/archives/392/
+# @see: https://www.jianshu.com/p/969a84227829
 # 解决运行 `python3 -V` 时出现的以下报错：
 # `python3: error while loading shared libraries: libpython3.7m.so.1.0: cannot open shared object file: No such file or directory`
 sudo cat "/usr/local/lib/" > "/etc/ld.so.conf.d/python3.conf" && sudo ldconfig
