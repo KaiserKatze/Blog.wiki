@@ -49,7 +49,7 @@ cd ..
 
 sudo apt-get update
 sudo apt-get install build-essential checkinstall -y
-sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev -y
+sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev libnss3-dev  -y
 
 #export LDFLAGS="-Wl,-rpath=/usr/local/openssl/lib"
 #export CPPFLAGS="-I/usr/local/include -I/usr/local/openssl/include/openssl -I/usr/local/sqlite/include"
