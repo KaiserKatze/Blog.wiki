@@ -63,6 +63,12 @@ sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev libsqlite
 
 make && sudo make install
 
+# @see: http://www.yecuizhen.com/archives/20/
+# @see: http://www.yanyaozhen.com/archives/392/
+# 解决运行 `python3 -V` 时出现的以下报错：
+# `python3: error while loading shared libraries: libpython3.7m.so.1.0: cannot open shared object file: No such file or directory`
+sudo cat "/usr/local/lib/" > "/etc/ld.so.conf.d/python3.conf" && sudo ldconfig
+
 # 测试
 python3 -V
 python3 -c "import ssl"
