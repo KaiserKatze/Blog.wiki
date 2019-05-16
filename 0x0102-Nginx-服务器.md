@@ -126,7 +126,7 @@ service nginx start
 或者
 ```bash
 # `-g` 选项可以设定全局指令：
-nginx -g daemon on; master_process on;
+nginx [-g "daemon on; master_process on;"]
 ```
 
 ## 关闭 nginx 服务
