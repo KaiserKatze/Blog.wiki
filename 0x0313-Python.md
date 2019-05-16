@@ -72,6 +72,9 @@ sudo cat "/usr/local/lib/" > "/etc/ld.so.conf.d/python3.conf" && sudo ldconfig
 python3 -V
 python3 -c "import ssl"
 python3 -c "import sqlite3"
+
+# 以 python3 作为默认 python 使用
+sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 1
 ```
 
 # AST
