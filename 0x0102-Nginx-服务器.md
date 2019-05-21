@@ -246,6 +246,7 @@ server {
 
 ### 参考文档
 1. [Understanding the Nginx Configuration File Structure and Configuration Contexts](https://www.digitalocean.com/community/tutorials/understanding-the-nginx-configuration-file-structure-and-configuration-contexts)
+2. [Full Example Configuration | NGINX](https://www.nginx.com/resources/wiki/start/topics/examples/full/)
 
 ## 路径（location）
 
