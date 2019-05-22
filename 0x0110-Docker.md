@@ -21,7 +21,7 @@ Dockerfile 由注释（Comment）和指令（Instruction）组成。
 当井号出现在行首以外的位置时，它是作为参数的。
 
 Dockerfile 必须以 `FROM` 指令开始，
-用于指明用于构建镜像的[基础镜像(https://docs.docker.com/engine/reference/glossary/#base-image)（Base Image）；
+用于指明用于构建镜像的[基础镜像](https://docs.docker.com/engine/reference/glossary/#base-image)（Base Image）；
 不过 `FROM` 指令前可以存在一个或若干个 `ARG` 指令。
 
 # 常用命令
