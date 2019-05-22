@@ -24,6 +24,19 @@ Dockerfile 必须以 `FROM` 指令开始，
 用于指明用于构建镜像的[基础镜像](https://docs.docker.com/engine/reference/glossary/#base-image)（Base Image）；
 不过 `FROM` 指令前可以存在一个或若干个 `ARG` 指令。
 
+## 参考文档
+1. [Dockerfile reference | Docker Documentation](https://docs.docker.com/engine/reference/builder/)
+2. [Best practices for writing Dockerfiles | Docker Documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+3. [Use multi-stage builds | Docker Documentation](https://docs.docker.com/develop/develop-images/multistage-build/)
+4. [About storage drivers | Docker Documentation](https://docs.docker.com/storage/storagedriver/)
+
+# `docker-compose.yml`
+
+## 参考文档
+1. [Overview of Docker Compose | Docker Documentation](https://docs.docker.com/compose/overview/)
+2. [Compose file version 3 reference | Docker Documentation](https://docs.docker.com/compose/compose-file/)
+
+
 # 常用命令
 
 ## 创建镜像
