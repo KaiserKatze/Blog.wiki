@@ -7,12 +7,18 @@
 
 # 缩进
 
-```vi
+```vimrc
 :set autoindent
 :set tabstop=2
 :set expandtab
 :set softtabstop=2
 :set shiftwidth=2
+```
+
+## 行号
+
+```vimrc
+:set number
 ```
 
 ## 参考文档
