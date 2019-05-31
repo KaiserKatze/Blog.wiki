@@ -66,9 +66,16 @@ docker rmi <ImageName[:ImageTag]>
 ```
 
 ## 标记镜像
+执行标记镜像指令会产生一个新镜像，链接源镜像。两者本质上是同一个镜像，仅仅是名称不同而已。
 ```bash
 docker tag <SourceImage[:Tag]> <TargetImage[:Tag]>
 ```
+
+## 拉取镜像
+```bash
+docker pull <[User.Name/]ImageName[:ImageTag]>
+```
+拉取到本地的镜像会被命名为 `<[User.Name/]ImageName[:ImageTag]>`。
 
 ## 查看列举本地镜像
 ```bash
