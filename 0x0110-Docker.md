@@ -39,7 +39,7 @@ Dockerfile 必须以 `FROM` 指令开始，
 
 # 常用命令
 
-## 登录/登出
+## 登录
 ```bash
 $ docker login -u <User.Name>
 Password:
@@ -50,13 +50,19 @@ https://docs.docker.com/engine/reference/commandline/login/#credentials-store
 Login Succeeded
 ```
 
+## 登出
 ```bash
 $ docker logout
 ```
 
-## 创建镜像
+## 构建镜像
 ```bash
 docker build -t <ImageName[:ImageTag]> <URL>
+```
+
+## 删除镜像
+```bash
+docker rmi <ImageName[:ImageTag]>
 ```
 
 ## 查看列举本地镜像
