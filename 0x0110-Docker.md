@@ -77,6 +77,11 @@ docker pull <[User.Name/]ImageName[:ImageTag]>
 ```
 拉取到本地的镜像会被命名为 `<[User.Name/]ImageName[:ImageTag]>`。
 
+## 推送镜像
+```bash
+docker push <User.Name/ImageName[:ImageTag]>
+```
+
 ## 查看列举本地镜像
 ```bash
 docker images
@@ -85,6 +90,7 @@ docker images
 ## 运行镜像
 ```bash
 docker run -d <ImageName[:ImageTag]> [Commands]
+docker run -it <ImageName[:ImageTag]>
 ```
 
 ## 参考文档
