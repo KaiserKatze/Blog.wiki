@@ -93,6 +93,11 @@ docker run -d <ImageName[:ImageTag]> [Commands]
 docker run -it <ImageName[:ImageTag]>
 ```
 
+## 移除所有已停止容器
+```bash
+docker rm $(docker ps -a -q)
+```
+
 ## 参考文档
 1. [docker | Docker Documentation](https://docs.docker.com/engine/reference/commandline/docker/)
 
