@@ -39,6 +39,21 @@ Dockerfile 必须以 `FROM` 指令开始，
 
 # 常用命令
 
+## 登录/登出
+```bash
+$ docker login -u <User.Name>
+Password:
+WARNING! Your password will be stored unencrypted in /root/snap/docker/384/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+Login Succeeded
+```
+
+```bash
+$ docker logout
+```
+
 ## 创建镜像
 ```bash
 docker build -t <ImageName[:ImageTag]> <URL>
