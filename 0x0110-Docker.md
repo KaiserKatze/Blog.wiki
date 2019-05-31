@@ -65,6 +65,11 @@ docker build -t <ImageName[:ImageTag]> <URL>
 docker rmi <ImageName[:ImageTag]>
 ```
 
+## 标记镜像
+```bash
+docker tag <SourceImage[:Tag]> <TargetImage[:Tag]>
+```
+
 ## 查看列举本地镜像
 ```bash
 docker images
