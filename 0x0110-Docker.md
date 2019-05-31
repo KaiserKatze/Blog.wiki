@@ -80,3 +80,4 @@ docker run -d <ImageName[:ImageTag]> [Commands]
 2. [Docker 教程](http://www.runoob.com/docker/docker-tutorial.html)
 3. [Docker 和 Kubernetes 入门](https://www.ibm.com/developerworks/cn/cloud/library/cl-getting-started-docker-and-kubernetes/index.html)
 4. [使用docker编译部署开源c/c++程序（一） - 简书](https://www.jianshu.com/p/30fa6448bb63)
+5. [Digging into Docker layers – Jessica G – Medium](https://medium.com/@jessgreb01/digging-into-docker-layers-c22f948ed612)
