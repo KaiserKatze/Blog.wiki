@@ -39,7 +39,7 @@ Dockerfile 必须以 `FROM` 指令开始，
 
 # 常用命令
 
-以交互模式进入容器后，用户可以先后按下 <kbd>CTRL + P</kbd><kbd>CTRL + Q</kbd> 退出容器而不终止容器进程。
+> 以交互模式进入容器后，用户可以先后按下 <kbd>CTRL + P</kbd><kbd>CTRL + Q</kbd> 退出容器而不终止容器进程。
 
 ## 登录
 ```bash
