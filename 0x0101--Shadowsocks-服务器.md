@@ -127,6 +127,7 @@ ss-redir -u -c /etc/config/shadowsocks.json -f /var/run/shadowsocks.pid
 ```
 
 ## 参考文档
+1. [ss-local 终端代理（gfwlist） | Otokaze's Blog](https://www.zfl9.com/ss-local.html)
 1. [Proxifier+Shadowshocks系统全局代理的正确姿势](http://blackwolfsec.cc/2016/09/19/Proxifier_Shadowshocks/)
 
 # v2ray
