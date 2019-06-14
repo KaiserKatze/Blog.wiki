@@ -1,1 +1,13 @@
-![medjed-with-osiris](https://user-images.githubusercontent.com/2248674/47966330-270ce580-e08c-11e8-9694-d8853fe6403b.jpg)
+```assembly
+	.data
+message: .asciiz "Hello, World!"
+
+	.text
+main:
+	li	$v0, 4
+	la	$a0, message
+	syscall
+	
+	li	$v0, 10
+	syscall
+```
