@@ -46,3 +46,4 @@
 # 参考文档
 
 1. [vim tips and tricks](https://www.cs.oberlin.edu/~kuperman/help/vim/home.html)
+2. [VIM 文件编码识别与乱码处理](http://edyfox.codecarver.org/html/vim_fileencodings_detection.html)
