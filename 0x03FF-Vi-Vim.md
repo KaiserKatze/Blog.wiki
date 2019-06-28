@@ -43,6 +43,11 @@
 :set ff=unix
 ```
 
+# 删除 [BOM（Byte order mark）](https://en.wikipedia.org/wiki/Byte_order_mark)
+```vi
+:set nobomb
+```
+
 # 参考文档
 
 1. [vim tips and tricks](https://www.cs.oberlin.edu/~kuperman/help/vim/home.html)
