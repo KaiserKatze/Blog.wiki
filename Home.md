@@ -1,4 +1,4 @@
-```assembly
+```assembly mips
 	.data
 message: .asciiz "Hello, World!"
 
