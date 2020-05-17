@@ -2,6 +2,45 @@
 
 # 安装
 
+## Windows
+
+在 [Python 官方网站下载页面](https://www.python.org/downloads/) 获取最新版 [Python3](https://www.python.org/ftp/python/3.6.4/python-3.6.4.exe) 安装包。
+
+## `pip` 问题
+
+有些情况下使用命令 `pip install -U pip` 更新 pip 会出错，系统提示：
+```
+> pip install -U pip
+Could not install packages due to an EnvironmentError: [WinError 5] Access Denied: '/path/to/python/scripts/pip.exe'
+Consider using the `--user` option or check the permissions.
+
+> pip install -U pip
+Traceback (most recent call last):
+  File "/path/to/python/lib/runpy.py", line XXX, in _run_module_as_main
+    "__main__", mod_spec)
+  File "/path/to/python/lib/runpy.py", line XXX, in _run_code
+    exec(code, run_globals)
+  File "/path/to/python/scripts/pip.exe/__main__.py", line X, in <module>
+ModuleNotFoundError: No module named 'pip'
+
+> python -m pip install -U pip
+/path/to/python/python.exe: No module named pip
+```
+
+遇到这种情况，首先尝试恢复 `pip` 的正常使用，然后再来继续升级：
+
+```
+> python -m ensurepip
+Looking in links: /path/to/TempFiles/tempfile
+Requirement already satisfied: setuptools in /path/to/python/lib/site-packages (XX.XX.XX)
+Collecting pip
+Installing collected packages: pip
+Successfully installed pip-XX.XX.XX
+
+> python -m pip install -U pip
+...
+```
+
 ## Linux
 
 ### 清理预装的 Python
@@ -282,13 +321,6 @@ async_with_stmt ::=  "async" with_stmt
 
 ### 参考文档
 1. [6.16. Operator precedence](https://docs.python.org/3/reference/expressions.html#operator-precedence)
-
-## 搭建运行环境
-
-### 安装 python
-在 [Python 官方网站下载页面](https://www.python.org/downloads/) 获取最新版 [Python3](https://www.python.org/ftp/python/3.6.4/python-3.6.4.exe)（或 [Python2](https://www.python.org/ftp/python/2.7.14/python-2.7.14.msi)）安装包。
-
-## 语法
 
 ## 特性
 
