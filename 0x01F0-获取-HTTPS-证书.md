@@ -353,14 +353,12 @@ openssl req -new -key example.com.pem -out example.com.csr
 openssl ca -policy policy_anything -days 3650 -cert ca.crt -keyfile ca.key -in example.com.csr -out example.com.crt
 ```
 
-如果在执行签名命令时，出现 `unable to open '../CA/index.txt'` 的错误，
-可以通过修改 '../tls/openssl.cnf' 中 `dir = ./CA`，然后：
+如果在执行签名命令时，出现 `ca: ./demoCA/newcerts: is not a directory` 的错误：
 
 ```bash
-mkdir -p CA/newcerts
-touch CA/index.txt
-touch CA/serial
-echo "01" > CA/serial
+mkdir -p ./demoCA/newcerts
+touch ./demoCA/index.txt
+echo "01" > ./demoCA/serial
 ```
 
 再重新执行签名命令。
