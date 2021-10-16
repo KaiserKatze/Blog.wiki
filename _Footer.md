@@ -1,1 +1,1 @@
-Copyright © 2016-2019 donizyo. All rights reserved.
+Copyright © 2016-2021 KaiserKatze. All rights reserved.
