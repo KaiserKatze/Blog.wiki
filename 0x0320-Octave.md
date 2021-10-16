@@ -1,5 +1,23 @@
 ## 常用命令
 ```octave
+% 查看帮助
+>> help
+
+  For help with individual commands and functions type
+
+    help NAME
+
+  (replace NAME with the name of the command or function you would
+  like to learn more about; for an operator, enclose "NAME" in quotes).
+
+  For a more detailed introduction to GNU Octave, consult the manual.
+  The manual may be read from the prompt by typing
+
+    doc
+
+  GNU Octave is supported and developed by its user community.
+  For more information visit https://www.octave.org.
+
 % 新建行向量
 >> a = [1 2 3]
 a =
