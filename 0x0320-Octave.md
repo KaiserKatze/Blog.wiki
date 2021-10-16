@@ -278,3 +278,29 @@ ans = C:\Users\Administrator
 [.]     [..]    featuresX.dat
 >> load featuresX.dat
 ```
+
+## 工作区控制
+```octave
+% 查看内存中的变量符号（简报）
+>> who
+Variables visible from the current scope:
+
+A    ans  v
+
+% 查看内存中的变量符号（详情）
+>> whos
+Variables visible from the current scope:
+
+variables in scope: top scope
+
+   Attr Name        Size                     Bytes  Class
+   ==== ====        ====                     =====  =====
+        A           3x2                         48  double
+        ans         1x22                        22  char
+        v           1x3                         24  double
+
+Total is 31 elements using 94 bytes
+
+% 清理内存中的变量符号
+>> clear
+```
