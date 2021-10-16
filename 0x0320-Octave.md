@@ -266,9 +266,14 @@ ans =
 
 ## 利用 Octave 访问文件系统，加载、保存数据文件
 ```octave
+% 查看当前目录路径
 >> pwd
 ans = C:\Users\Administrator
+
+% 打开指定目录
 >> cd E:\Temp
+
+% 列举当前目录下所有文件夹、文件
 >> ls
  Volume in drive E has no label.
  Volume Serial Number is 000E-4EF5
@@ -276,7 +281,14 @@ ans = C:\Users\Administrator
  Directory of E:\Temp
 
 [.]     [..]    featuresX.dat
+
+% 加载数据
 >> load featuresX.dat
+
+% 保存数据
+>> x = rand(1, 100);
+>> save x.mat x         % 以二进制模式保存
+>> save x.txt x -ascii  % 以文本模式保存
 ```
 
 ## 工作区控制
