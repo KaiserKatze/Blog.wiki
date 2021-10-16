@@ -263,3 +263,18 @@ ans =
     2.7183    7.3891
    20.0855   54.5982
 ```
+
+## 利用 Octave 访问文件系统，加载、保存数据文件
+```octave
+>> pwd
+ans = C:\Users\Administrator
+>> cd E:\Temp
+>> ls
+ Volume in drive E has no label.
+ Volume Serial Number is 000E-4EF5
+
+ Directory of E:\Temp
+
+[.]     [..]    featuresX.dat
+>> load featuresX.dat
+```
