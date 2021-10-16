@@ -1,4 +1,4 @@
-## 常用命令
+## 基本命令
 ```octave
 % 查看帮助
 >> help
@@ -18,6 +18,37 @@
   GNU Octave is supported and developed by its user community.
   For more information visit https://www.octave.org.
 
+% 标量的四则运算
+>> 5 + 6
+ans = 11
+>> 3 - 2
+ans = 1
+>> 5 * 8
+ans = 40
+>> 1 / 2
+ans = 0.5000
+>> 6 ^ 2
+ans = 36
+
+% 逻辑运算
+>> 1 == 2
+ans = 0
+>> 3 ~= 4  % 注意在 Octave 中是用 ~= 表示不等号！
+ans = 1
+>> 5 > 3
+ans = 1
+>> 2 > 3
+ans = 0
+>> xor(1, 0)
+ans = 1
+
+% 格式化输出
+>> disp(sprintf('pi = %.2f', pi))  % 输出圆周率时保留两位小数
+pi = 3.14
+```
+
+## 矩阵（向量）的创建
+```octave
 % 新建行向量
 >> a = [1 2 3]
 a =
