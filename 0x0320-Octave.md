@@ -568,7 +568,7 @@ Total is 31 elements using 94 bytes
 
 ## 制图
 ```octave
-# 绘制函数图像
+% 绘制函数图像
 >> t = 0:.01:.98;  % 确定定义域
 >> y1 = sin(2*pi*4*t);  % 计算在指定定义域（采样点）上的函数值
 >> y2 = cos(2*pi*4*t);
@@ -583,13 +583,44 @@ Total is 31 elements using 94 bytes
 >> clf  % （逐个）清除图片内容
 >> close  % （逐个）关闭图片预览窗口
 
-# 打开多个窗口分别绘制函数图像
+% 打开多个窗口分别绘制函数图像
 >> figure(1), plot(t,y1); figure(2), plot(t,y2);  % 在 Figure 1 中绘制 y1(t)，在 Figure 2 中绘制 y2(t)
 
-# 在一张图片中分行分列，在格子里分别展示函数图像
+% 在一张图片中分行分列，在格子里分别展示函数图像
 >> subplot(1,2,1), plot(t,y1); subplot(1,2,2), plot(t,y2);  % 将图片分为一行二列共计两个格子，第一个格子绘制 y1(t)，第二个格子绘制 y2(t)
 
-# 用伪色绘制数值矩阵
+% 用伪色绘制数值矩阵
 >> imagesc(magic(5));
 >> imagesc(magic(15)), colorbar, colormap gray;
+```
+
+## 条件控制
+### for 循环
+```octave
+>> for i=0:1:10;
+  printf("%i! = %i\n", i, factorial(i));
+end;
+0! = 1
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+7! = 5040
+8! = 40320
+9! = 362880
+10! = 3628800
+```
+
+### while 循环、break 语句、continue 语句、if 语句
+```octave
+>> v=[2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+>> i = 0; while true,
+  i = i + 1;
+  if v(i) < 64; continue; end;
+  if v(i) > 64; break; end;
+  printf("All I want is 64!\n");
+end;
+All I want is 64!
 ```
