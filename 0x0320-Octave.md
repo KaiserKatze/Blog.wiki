@@ -595,6 +595,19 @@ Total is 31 elements using 94 bytes
 ```
 
 ## 条件控制
+### if 语句
+```octave
+>> a = 42;
+>> if a == 1,
+  disp("The value is ONE!");
+elseif a == 2,
+  disp("The value is TWO!");
+else,
+  disp("The value is neither ONE nor TWO!");
+end;
+The value is neither ONE nor TWO!
+```
+
 ### for 循环
 ```octave
 >> for i=0:1:10;
