@@ -565,3 +565,20 @@ Total is 31 elements using 94 bytes
 % 清理内存中的变量符号
 >> clear
 ```
+
+## 制图
+```octave
+# 绘制函数图像
+>> t = 0:.01:.98;  % 确定定义域
+>> y1 = sin(2*pi*4*t);  % 计算在指定定义域（采样点）上的函数值
+>> y2 = cos(2*pi*4*t);
+>> plot(t, y1);  % 绘制函数 y1(t) 的图形
+>> hold on;  % 保留已绘制的函数图像
+>> plot(t, y2, 'r');  % 绘制函数 y2(t) 的图形（这里第三个参数'r'表示用红线描绘 y2(t) 的函数图像）
+>> xlabel('time');  % 给横轴命名
+>> ylabel('value');  % 给纵轴命名
+>> legend('sin', 'cos');  % 绘制图例
+>> title('Sine/Cosine function');  % 给图片起个标题
+>> print -dpng 'sin_cos.png';  % 将图片保存到当前目录下
+>> close  % 关闭图片预览窗口
+```
