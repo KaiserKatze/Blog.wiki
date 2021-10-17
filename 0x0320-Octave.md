@@ -580,5 +580,16 @@ Total is 31 elements using 94 bytes
 >> legend('sin', 'cos');  % 绘制图例
 >> title('Sine/Cosine function');  % 给图片起个标题
 >> print -dpng 'sin_cos.png';  % 将图片保存到当前目录下
->> close  % 关闭图片预览窗口
+>> clf  % （逐个）清除图片内容
+>> close  % （逐个）关闭图片预览窗口
+
+# 打开多个窗口分别绘制函数图像
+>> figure(1), plot(t,y1); figure(2), plot(t,y2);  % 在 Figure 1 中绘制 y1(t)，在 Figure 2 中绘制 y2(t)
+
+# 在一张图片中分行分列，在格子里分别展示函数图像
+>> subplot(1,2,1), plot(t,y1); subplot(1,2,2), plot(t,y2);  % 将图片分为一行二列共计两个格子，第一个格子绘制 y1(t)，第二个格子绘制 y2(t)
+
+# 用伪色绘制数值矩阵
+>> imagesc(magic(5));
+>> imagesc(magic(15)), colorbar, colormap gray;
 ```
