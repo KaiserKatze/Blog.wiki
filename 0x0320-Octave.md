@@ -637,3 +637,22 @@ end;
 end;
 All I want is 64!
 ```
+
+## 定义函数
+```octave
+% 在内置函数以外，自定义新的函数
+>> function y = Square(x)
+  y = x^2;
+end;
+>> y = Square(4)
+y = 16
+
+% 定义同时返回多个函数值的函数
+>> function [y1, y2] = SquareAndCube(x)
+  y1 = x^2;
+  y2 = x^3;
+end;
+>> [y1, y2] = SquareAndCube(5)
+y1 = 25
+y2 = 125
+```
