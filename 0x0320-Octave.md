@@ -656,7 +656,7 @@ end;
 y1 = 25
 y2 = 125
 
-% 经典损失函数 MSE
+% 经典损失函数 MSE （均方差）
 >> function J = costFunctionJ(X, y, theta)
     % X is the "design matrix" containing training examples.
     % y is the class labels.
