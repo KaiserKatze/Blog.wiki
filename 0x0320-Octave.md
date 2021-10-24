@@ -667,3 +667,15 @@ y2 = 125
     J = 1/(2*m) * sum(sqrErrors);
 end;
 ```
+
+## 优化算法
+```octave
+function [jVal, gradient] = costFunction(theta)
+  jVal = [...code to compute J(theta)...];
+  gradient = [...code to compute derivative of J(theta)...];
+end
+
+options = optimset('GradObj', 'on', 'MaxIter', 100);
+initialTheta = zeros(2,1);
+   [optTheta, functionVal, exitFlag] = fminunc(@costFunction, initialTheta, options);
+```
