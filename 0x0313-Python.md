@@ -6,7 +6,17 @@
 
 在 [Python 官方网站下载页面](https://www.python.org/downloads/) 获取最新版 [Python3](https://www.python.org/ftp/python/3.6.4/python-3.6.4.exe) 安装包。
 
-## `pip` 问题
+## `pip` 问题 1
+在获取 pip 时，
+```bash
+curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py && python3 get-pip.py
+```
+可能会遇到以下问题
+```
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+```
+
+## `pip` 问题 2
 
 有些情况下使用命令 `pip install -U pip` 更新 pip 会出错，系统提示：
 ```
