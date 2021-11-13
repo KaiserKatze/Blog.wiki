@@ -51,6 +51,11 @@ Successfully installed pip-XX.XX.XX
 ...
 ```
 
+## 测试pip是否正常工作
+```bash
+python -m pip -V
+```
+
 ## Linux
 
 ### 清理预装的 Python
