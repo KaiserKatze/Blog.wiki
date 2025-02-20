@@ -1,1 +1,1 @@
-Copyright © 2016-2021 KaiserKatze. All rights reserved.
+Copyright © 2016-2025 KaiserKatze. All rights reserved.
