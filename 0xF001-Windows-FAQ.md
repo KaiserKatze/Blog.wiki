@@ -4,6 +4,16 @@
 | <kbd>Alt + Tab</kbd> | 快速切换窗口；按住<kdb>ALT</kdb>可以在多个窗口中选择 |
 | <kbd>Win + D</kbd> | 快速切换到桌面，或切回原窗口布局 |
 | <kbd>Win + M</kbd> | 最小化所有窗口 |
+| <kbd>Win + R</kbd> | 打开“运行”对话框 |
+| <kbd>Win + &uparrow;</kbd> <kbd>Win + &downarrow;</kbd> <kbd>Win + &leftarrow;</kbd> <kbd>Win + &rightarrow;</kbd> | 改变窗口位置、大小 |
+| <kbd>Ctrl + Win + &leftarrow;</kbd> <kbd>Ctrl + Win + &rightarrow;</kbd> | 切换桌面 |
+| <kbd>Win + Tab</kbd> | 切换桌面 |
+
+# 在“运行”窗口运行具有管理员权限的命令行
+首先按下 <kbd>Win + R</kbd> 打开“运行”对话框，
+输入 `cmd` 或 `powershell`，
+然后按下 <kbd>Ctrl + Shift + Enter</kbd>，
+就可以运行具有管理员权限的命令行。
 
 
 # 从零新建 Windows 管理员账户
