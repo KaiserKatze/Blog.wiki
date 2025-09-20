@@ -110,5 +110,21 @@ net localgroup administratos [name] /add
 </li>
 </ol>
 
+## 修改 Powershell 脚本执行策略
+```powershell
+# 为当前机器设定脚本执行策略
+Get-ExecutionPolicy -Scope LocalMachine
+Set-ExecutionPolicy RemoteSigned -Scope LocalMachine
+Set-ExecutionPolicy Restricted -Scope LocalMachine
+
+# 一劳永逸地为当前用户设定脚本执行策略
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+Get-ExecutionPolicy -Scope CurrentUser
+
+# 临时设定脚本执行策略（命令行窗口关闭后，脚本执行策略自动恢复）
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+Get-ExecutionPolicy -Scope Process
+```
+
 ## 参考文档
 1. [How to Rename User Profile Directory in Windows 10, 8 and 7 | Password Recovery](https://www.top-password.com/blog/rename-user-profile-directory-in-windows/)
